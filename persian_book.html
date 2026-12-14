@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>دفترِ خاطرات و رؤیا — کتابخوان سه‌بعدی فارسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Gulzar&family=Lalezar&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;700&family=Readex+Pro:wght@300;400;600&family=Scheherazade+New:wght@400;700&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Local-First Font Declarations (falls back to online Google Fonts if local files are absent) */
+    @font-face {
+      font-family: 'Noto Naskh Arabic';
+      src: local('Noto Naskh Arabic'), url('./fonts/NotoNaskhArabic-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Naskh Arabic';
+      src: local('Noto Naskh Arabic Bold'), url('./fonts/NotoNaskhArabic-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Sans Arabic';
+      src: local('Noto Sans Arabic'), url('./fonts/NotoSansArabic-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Sans Arabic';
+      src: local('Noto Sans Arabic Bold'), url('./fonts/NotoSansArabic-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      src: local('Noto Kufi Arabic'), url('./fonts/NotoKufiArabic-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      src: local('Noto Kufi Arabic Bold'), url('./fonts/NotoKufiArabic-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: local('Vazirmatn'), url('./fonts/Vazirmatn-Regular.woff2') format('woff2'), url('./fonts/Vazirmatn-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Amiri';
+      src: local('Amiri'), url('./fonts/Amiri-Regular.woff2') format('woff2'), url('./fonts/Amiri-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-desk: #1e1915;
+      --bg-desk-2: #2b231d;
+      --paper-bg: #f6eedb;
+      --paper-bg-2: #efe3c8;
+      --paper-text: #2a2118;
+      --paper-muted: #7a6855;
+      --paper-border: #d8c7a8;
+      --accent: #8b3a2b;
+      --accent-gold: #c89b3c;
+      --ui-bg: rgba(24, 19, 16, 0.92);
+      --ui-text: #f3eadb;
+      --ui-border: rgba(200, 155, 60, 0.25);
+      --book-font: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
+      --book-font-size: 16px;
+      --book-line-height: 1.95;
+      --book-align: justify;
+    }
+
+    body[data-theme="sepia"] {
+      --bg-desk: #241d17;
+      --bg-desk-2: #332920;
+      --paper-bg: #efe0c1;
+      --paper-bg-2: #e3cfa8;
+      --paper-text: #3b2a1a;
+      --paper-muted: #7d644b;
+      --paper-border: #cbb389;
+      --accent: #7a3e1d;
+    }
+
+    body[data-theme="light"] {
+      --bg-desk: #e2e5ea;
+      --bg-desk-2: #cfd4dc;
+      --paper-bg: #ffffff;
+      --paper-bg-2: #f5f6f8;
+      --paper-text: #1c2026;
+      --paper-muted: #6b7280;
+      --paper-border: #dde1e7;
+      --accent: #2563eb;
+    }
+
+    body[data-theme="night"] {
+      --bg-desk: #0b0d10;
+      --bg-desk-2: #12161c;
+      --paper-bg: #171b22;
+      --paper-bg-2: #12151b;
+      --paper-text: #d7dde6;
+      --paper-muted: #8691a2;
+      --paper-border: #2a313d;
+      --accent: #d4a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
+      background: radial-gradient(circle at 50% 35%, var(--bg-desk-2) 0%, var(--bg-desk) 85%);
+      color: var(--ui-text);
+      user-select: none;
+    }
+
+    .desk-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.45) 100%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 14px);
+      z-index: 0;
+    }
+
+    /* Top Toolbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--ui-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ui-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 50;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      gap: 6px;
+    }
+
+    .topbar.hidden-ui {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .book-title-bar {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--ui-text);
+      border-radius: 10px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      transition: background 0.18s, border-color 0.18s, transform 0.1s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255,255,255,0.14);
+      border-color: var(--accent-gold);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.active {
+      background: rgba(200, 155, 60, 0.22);
+      border-color: var(--accent-gold);
+      color: #ffd984;
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-label {
+      display: inline;
+    }
+
+    @media (max-width: 780px) {
+      .btn-label { display: none; }
+      .book-title-bar { max-width: 95px; font-size: 12px; }
+      .icon-btn { padding: 0 7px; height: 34px; min-width: 34px; }
+    }
+
+    /* Floating Show-UI Button when Bars are Hidden */
+    .floating-show-ui {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 55;
+      background: rgba(24, 19, 16, 0.18);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(200, 155, 60, 0.18);
+      color: rgba(255, 217, 132, 0.72);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.45;
+      transition: opacity 0.2s, background 0.2s;
+    }
+    .floating-show-ui:hover {
+      opacity: 0.92;
+      background: rgba(24, 19, 16, 0.55);
+    }
+
+    .floating-show-ui.visible {
+      display: inline-flex;
+    }
+
+    /* Stage & Zoom Container */
+    .stage-wrapper {
+      position: fixed;
+      inset: 54px 0 58px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 10;
+      touch-action: none;
+      transition: inset 0.28s ease;
+    }
+
+    .stage-wrapper.expanded {
+      inset: 0;
+    }
+
+    .zoom-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.18s ease-out;
+      padding: 12px 14px;
+    }
+
+    .zoom-viewport.is-panning {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    /* Book Outer Frame */
+    .book-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2600px;
+      perspective-origin: 50% 50%;
+    }
+
+    /* Leather Hardcover backing */
+    .book-cover-backing {
+      position: relative;
+      background: linear-gradient(135deg, #4b241d 0%, #2c1410 50%, #3d1d17 100%);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow:
+        0 28px 65px rgba(0,0,0,0.65),
+        0 10px 24px rgba(0,0,0,0.45),
+        inset 0 0 0 1px rgba(200,155,60,0.35),
+        inset 0 2px 6px rgba(255,255,255,0.08);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      transition: padding 0.3s ease;
+    }
+
+    body[data-theme="night"] .book-cover-backing {
+      background: linear-gradient(135deg, #1b2029 0%, #0f1318 50%, #171c24 100%);
+      box-shadow:
+        0 28px 65px rgba(0,0,0,0.85),
+        inset 0 0 0 1px rgba(212,163,74,0.22);
+    }
+
+    /* Realistic Page Stack Thickness on Sides */
+    .page-stack-right,
+    .page-stack-left {
+      width: 10px;
+      background: repeating-linear-gradient(
+        to left,
+        var(--paper-bg) 0px,
+        var(--paper-bg) 1.5px,
+        var(--paper-border) 1.5px,
+        var(--paper-border) 2.5px
+      );
+      transition: width 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .page-stack-right {
+      border-radius: 0 4px 4px 0;
+      box-shadow: inset -2px 0 4px rgba(0,0,0,0.18);
+    }
+
+    .page-stack-left {
+      border-radius: 4px 0 0 4px;
+      box-shadow: inset 2px 0 4px rgba(0,0,0,0.18);
+    }
+
+    .book-spread {
+      position: relative;
+      display: flex;
+      flex-direction: row; /* RTL: first child is RIGHT, second child is LEFT */
+      transform-style: preserve-3d;
+      background: var(--paper-bg);
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    /* Closed Front / Back Book States */
+    .book-spread.closed-front .page-slot.left-page {
+      display: none;
+    }
+    .book-spread.closed-front .page-slot.right-page {
+      border-radius: 4px;
+      border-left: none;
+    }
+    .book-spread.closed-back .page-slot.right-page {
+      display: none;
+    }
+    .book-spread.closed-back .page-slot.left-page {
+      border-radius: 4px;
+    }
+
+    /* Individual Page Surface */
+    .page-slot {
+      position: relative;
+      width: var(--page-w, 420px);
+      height: var(--page-h, 600px);
+      background: var(--paper-bg);
+      color: var(--paper-text);
+      overflow: hidden;
+      flex-shrink: 0;
+      contain: layout style paint;
+    }
+
+    .page-slot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(120, 95, 65, 0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+      z-index: 1;
+    }
+
+    .page-slot.right-page {
+      border-radius: 0 4px 4px 0;
+      box-shadow:
+        inset 24px 0 32px -18px rgba(0,0,0,0.22),
+        inset -2px 0 6px rgba(0,0,0,0.06);
+      border-left: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .page-slot.left-page {
+      border-radius: 4px 0 0 4px;
+      box-shadow:
+        inset -24px 0 32px -18px rgba(0,0,0,0.22),
+        inset 2px 0 6px rgba(0,0,0,0.06);
+    }
+
+    .book-spread.single-mode .page-slot.right-page {
+      border-radius: 4px;
+      border-left: none;
+      box-shadow:
+        inset -16px 0 22px -14px rgba(0,0,0,0.18),
+        inset 8px 0 14px -10px rgba(0,0,0,0.1);
+    }
+
+    .book-spread.single-mode .page-slot.left-page {
+      display: none;
+    }
+
+    .book-spread.single-mode .page-stack-left {
+      display: none;
+    }
+
+    /* Page Inner Content */
+    .page-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 28px 30px 38px 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 600px) {
+      .page-inner {
+        padding: 20px 20px 32px 20px;
+      }
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--paper-muted);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--paper-border);
+      min-height: 22px;
+      flex-shrink: 0;
+    }
+
+    .page-body {
+      flex: 1;
+      overflow: hidden;
+      font-family: var(--book-font);
+      font-size: var(--book-font-size);
+      line-height: var(--book-line-height);
+      text-align: var(--book-align);
+      text-justify: inter-word;
+      color: var(--paper-text);
+    }
+
+    .page-body p {
+      margin: 0 0 0.85em 0;
+      text-indent: 1.4em;
+    }
+
+    .page-body p.no-indent {
+      text-indent: 0;
+    }
+
+    .chapter-heading {
+      font-family: var(--book-font);
+      font-size: 1.25em;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0.2em 0 0.7em 0;
+      padding-bottom: 0.35em;
+      border-bottom: 1.5px solid var(--paper-border);
+      text-align: right;
+    }
+
+    .page-footer {
+      position: absolute;
+      bottom: 12px;
+      left: 26px;
+      right: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--paper-muted);
+      z-index: 2;
+    }
+
+    /* Bookmark Ribbon */
+    .bookmark-ribbon {
+      position: absolute;
+      top: 0;
+      left: 22px;
+      width: 20px;
+      height: 30px;
+      background: var(--accent);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      cursor: pointer;
+      z-index: 6;
+      opacity: 0.22;
+      transition: opacity 0.2s, height 0.2s, background 0.2s;
+    }
+
+    .bookmark-ribbon:hover {
+      opacity: 0.65;
+      height: 36px;
+    }
+
+    .bookmark-ribbon.saved {
+      opacity: 1;
+      height: 40px;
+      background: #b91c1c;
+    }
+
+    /* Front & Back Cover Designs */
+    .cover-page {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(155deg, #4b211a 0%, #2b120e 65%, #1e0b08 100%);
+      color: #f3dfb3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      position: relative;
+      border-radius: inherit;
+      box-shadow: inset 14px 0 24px -10px rgba(0,0,0,0.6), inset -4px 0 10px rgba(255,255,255,0.08);
+    }
+
+    .cover-page.back-cover {
+      box-shadow: inset -14px 0 24px -10px rgba(0,0,0,0.6), inset 4px 0 10px rgba(255,255,255,0.08);
+    }
+
+    .cover-frame {
+      width: 100%;
+      height: 100%;
+      border: 2px solid rgba(200, 155, 60, 0.65);
+      outline: 1px solid rgba(200, 155, 60, 0.3);
+      outline-offset: -8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      position: relative;
+    }
+
+    .cover-ornament {
+      font-size: 30px;
+      color: #c89b3c;
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f8e7c2;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+
+    .cover-subtitle {
+      font-size: 13.5px;
+      color: rgba(243, 223, 179, 0.78);
+      margin: 0 0 26px 0;
+      line-height: 1.8;
+    }
+
+    .cover-cta {
+      font-size: 12px;
+      color: #e5be6d;
+      border: 1px solid rgba(200, 155, 60, 0.55);
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.28);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .cover-cta:hover {
+      background: rgba(200, 155, 60, 0.22);
+      transform: scale(1.03);
+    }
+
+    /* 3D Flipping Leaf Overlay */
+    .flip-leaf {
+      position: absolute;
+      top: 0;
+      width: var(--page-w, 420px);
+      height: var(--page-h, 600px);
+      transform-style: preserve-3d;
+      z-index: 30;
+      pointer-events: none;
+      display: none;
+      will-change: transform;
+    }
+
+    .flip-leaf.active {
+      display: block;
+    }
+
+    .flip-leaf.dir-next {
+      left: 0;
+      transform-origin: right center;
+    }
+
+    .flip-leaf.dir-prev {
+      right: 0;
+      transform-origin: left center;
+    }
+
+    .book-spread.single-mode .flip-leaf.dir-next,
+    .book-spread.single-mode .flip-leaf.dir-prev,
+    .book-spread.closed-front .flip-leaf.dir-next,
+    .book-spread.closed-back .flip-leaf.dir-prev {
+      left: 0;
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--paper-bg);
+      color: var(--paper-text);
+      overflow: hidden;
+      border-radius: 4px;
+      contain: layout style paint;
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+    }
+
+    /* Curved Paper Lighting & Fold Shadows */
+    .flip-curvature {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9;
+      opacity: 0;
+    }
+
+    .flip-shadow-fold {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+    }
+
+    .flip-cast-shadow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: var(--page-w, 420px);
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+      display: none;
+    }
+
+    /* Interactive Corner Peel Zones */
+    .turn-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 60px;
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    .turn-zone.zone-next {
+      left: 0;
+    }
+
+    .turn-zone.zone-prev {
+      right: 0;
+    }
+
+    .corner-hint {
+      position: absolute;
+      bottom: 0;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 22;
+    }
+
+    .corner-hint.left {
+      left: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.06) 48%, transparent 50%);
+      border-bottom-left-radius: 4px;
+    }
+
+    .corner-hint.right {
+      right: 0;
+      background: linear-gradient(225deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.06) 48%, transparent 50%);
+      border-bottom-right-radius: 4px;
+    }
+
+    .turn-zone.zone-next:hover ~ .corner-hint.left {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+
+    .turn-zone.zone-prev:hover ~ .corner-hint.right {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+
+    /* Bottom Bar */
+    .bottombar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--ui-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--ui-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 12px;
+      z-index: 50;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    .bottombar.hidden-ui {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scrubber-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 560px;
+    }
+
+    .scrubber {
+      flex: 1;
+      accent-color: var(--accent-gold);
+      cursor: pointer;
+      height: 5px;
+    }
+
+    .page-counter {
+      font-size: 12.5px;
+      color: var(--ui-text);
+      white-space: nowrap;
+      min-width: 102px;
+      text-align: center;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .zoom-badge {
+      font-size: 12px;
+      min-width: 44px;
+      text-align: center;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+
+
+    /* Side Drawers */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 60;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: min(360px, 92vw);
+      background: #1a1613;
+      color: #f3eadb;
+      border-left: 1px solid var(--ui-border);
+      z-index: 70;
+      transform: translateX(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 35px rgba(0,0,0,0.55);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent-gold);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+    }
+
+    .setting-block {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .setting-label {
+      font-size: 12.5px;
+      color: #c5b6a0;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reset-section-btn {
+      background: rgba(200, 155, 60, 0.14);
+      border: 1px solid rgba(200, 155, 60, 0.35);
+      color: #ffd984;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .reset-section-btn:hover {
+      background: rgba(200, 155, 60, 0.3);
+    }
+
+    .reset-all-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.15s;
+    }
+
+    .reset-all-btn:hover {
+      background: rgba(185, 28, 28, 0.36);
+    }
+
+    .font-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .font-option {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #f3eadb;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .font-option:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .font-option.active {
+      border-color: var(--accent-gold);
+      background: rgba(200,155,60,0.16);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-chip {
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .theme-chip.active {
+      border-color: var(--accent-gold);
+    }
+
+    .toc-item, .search-item, .bookmark-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .toc-item:hover, .search-item:hover, .bookmark-item:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--accent-gold);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .search-highlight {
+      background: rgba(234, 179, 8, 0.35);
+      color: #fde047;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    #measureBox {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      pointer-events: none;
+      font-family: var(--book-font);
+      font-size: var(--book-font-size);
+      line-height: var(--book-line-height);
+      text-align: var(--book-align);
+      text-justify: inter-word;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(20, 16, 13, 0.94);
+      border: 1px solid var(--accent-gold);
+      color: #f8e7c2;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body data-theme="cream">
+  <div class="desk-ambient"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-group">
+      <button class="icon-btn" id="btnToc" title="فهرست مطالب">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span class="btn-label">فهرست</span>
+      </button>
+      <button class="icon-btn" id="btnSearch" title="جستجو در کتاب">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="btn-label">جستجو</span>
+      </button>
+      <button class="icon-btn" id="btnBookmarks" title="نشانک‌ها">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="btn-label">نشانک‌ها</span>
+      </button>
+    </div>
+
+    <div class="book-title-bar">دفترِ خاطرات و رؤیا</div>
+
+    <div class="topbar-group">
+      <button class="icon-btn" id="btnLayoutMode" title="تغییر حالت تک‌صفحه / دوصفحه">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="btn-label" id="layoutLabel">دوصفحه‌ای</span>
+      </button>
+      <button class="icon-btn active" id="btnSound" title="صدای ورق زدن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+      <button class="icon-btn" id="btnTypography" title="فونت، اندازه و تم">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        <span class="btn-label">قلم و ظاهر</span>
+      </button>
+      <button class="icon-btn" id="btnHideBars" title="مخفی‌کردن نوارها (کلید H)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+      </button>
+      <button class="icon-btn" id="btnFullscreen" title="حالت تمام‌صفحه (کلید F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Show UI Pill (for Fullscreen / Hidden-Bars mode) -->
+  <button class="floating-show-ui" id="btnShowBars">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>نمایش نوارها</span>
+  </button>
+
+
+
+  <!-- Book Stage -->
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="zoom-viewport" id="zoomViewport">
+      <div class="book-shell" id="bookShell">
+        <div class="book-cover-backing" id="bookBacking">
+          <div class="page-stack-right" id="stackRight"></div>
+          <div class="book-spread closed-front" id="bookSpread">
+            <!-- Right Page (RTL Primary) -->
+            <div class="page-slot right-page" id="rightSlot">
+              <div class="bookmark-ribbon" id="ribbonRight" title="نشانک‌گذاری این صفحه"></div>
+              <div id="rightContent" style="width:100%;height:100%;"></div>
+            </div>
+            <!-- Left Page (RTL Secondary) -->
+            <div class="page-slot left-page" id="leftSlot">
+              <div class="bookmark-ribbon" id="ribbonLeft" title="نشانک‌گذاری این صفحه"></div>
+              <div id="leftContent" style="width:100%;height:100%;"></div>
+            </div>
+
+            <!-- 3D Flipping Leaf -->
+            <div class="flip-leaf" id="flipLeaf">
+              <div class="flip-face front" id="flipFront"></div>
+              <div class="flip-face back" id="flipBack"></div>
+              <div class="flip-curvature" id="flipCurvature"></div>
+              <div class="flip-shadow-fold" id="flipFoldShadow"></div>
+            </div>
+            <div class="flip-cast-shadow" id="flipCastShadow"></div>
+
+            <!-- Interactive Corner Peel Zones -->
+            <div class="turn-zone zone-next" id="zoneNext" title="ورق زدن به صفحه بعد"></div>
+            <div class="turn-zone zone-prev" id="zonePrev" title="بازگشت به صفحه قبل"></div>
+            <div class="corner-hint left"></div>
+            <div class="corner-hint right"></div>
+          </div>
+          <div class="page-stack-left" id="stackLeft"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Bar -->
+  <footer class="bottombar" id="bottombar">
+    <div class="topbar-group">
+      <button class="icon-btn" id="btnPrevPage" title="صفحه قبل (کلید راست)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button class="icon-btn" id="btnNextPage" title="صفحه بعد (کلید چپ)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="scrubber-wrap">
+      <input type="range" class="scrubber" id="pageScrubber" min="0" max="1" value="0" />
+      <div class="page-counter" id="pageCounter">جلد کتاب</div>
+    </div>
+
+    <div class="zoom-controls">
+      <button class="icon-btn" id="btnZoomOut" title="کوچک‌نمایی">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
+      </button>
+      <span class="zoom-badge" id="zoomBadge">۱۰۰٪</span>
+      <button class="icon-btn" id="btnZoomIn" title="بزرگ‌نمایی">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Side Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <span id="drawerTitle">تنظیمات</span>
+      <button class="icon-btn" id="btnCloseDrawer" title="بستن">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div id="measureBox"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CHAPTERS = [{"title": "مقدمه: بازگشت از اربعین", "paragraphs": ["این موقعی که اتفاق افتاد دقیقا شبی که از اربعین برگشتم بود. یعنی آره دیگه پیاده‌روی رفتیم. چهار روز پیاده رفتیم، دو روز اونجا موندیم، دیگه همون دو روزشم به اندازه‌ی کافی خسته بودیم دیگه. رسیدم خونه با اینکه دیگه حتی جوراب و اینا همه حسابی دیگه عرقناک بود، حسابی خسته بودم، اصلا حوصله حموم نداشتم انقدر خسته بودم. کیفم رو درآوردم بیهوش شدم. کیف رو گذاشتم دیگه بیهوش شدم، نخوابیدم. رفتم خوابیدم و این خواب اون موقع اتفاق افتاد. در حدی که نماز صبح جا موندم. حالا اونجوری که بابام میگه تخت رو تکون داد تا بیدارم کنه نتونستم.", "حالا قبل اینکه برم سراغ خواب اینو یه بار ۱۴ مهر بود. الان بزنید تو اینترنت ۱۴ مهر تهران یه زلزله اومد ۴.۴ ریشتر. این زلزله دقیقاً احساس کردم تقصیر من بود. برگشتم گفتم خواب عادی دیدم دیگه. آقا من شتر دیدم، ندیدم، عادی بوده دیگه. یه ثانیه نگذشت زلزله اومد. جوری احساس کردم خودم لرزیدم قشنگ. بعد دیگه لوسترهام تکون نخورد تو تهران، الان سرچ کنید هست. ۴.۴ ریشتر بود. نه، این هنوز خواب نبود. آره این ۱۴ مهر بود. من شهریور رفتم اربعین. این ۱۴ مهر بود. من تا اون موقع واسه هیچکس تعریف نکرده بودم.", "بعد خب برگشتم گفتم آقا یه خواب عادی بوده شاید. شتر دیدم، ندیدم. آره خطاب به خدا گفتم دیگه. گفتم شتر دیدم، ندیدم دیگه، شب بخیر. ثانیه‌ای نگذشت زلزله اومد. الان هستم تو اینترنت سرچ کنید."]}, {"title": "بخش اول: حسینیه", "paragraphs": ["بعد حالا بریم دیگه سراغ خواب. از اونجا شروع شد دیدم تصویر سیاه بود. اینجوری دستم رو گذاشته بودم، نه فرش خیلی نرمه. اینجوری آروم آروم چشمام رو وا کردم، چندین تا ستون اینور، چندین تا ستون اینور. فرش‌ها تیکه تیکه بودم، همینجوری برش داشتم دیدم یه در بزرگ پشتم بود. اون جلو هم یه سکو، یه میز، یه میکروفون. حسینیه امام خمینی بود. جایی که حضرت آقا میان سخنرانی می‌کنن. موقع هیچکس هنوز نبود. دیدم یه چیز بزرگ نوشتن و نمی‌دونم مناسبت چی بود. بعد دیدم در وا شد، یه عده آدم با کاغذ همینجوری عادی، الان فیلم‌هاش هست حسینیه.", "مردم میان میگیرن میشینن. یه عده هم اونور میله، یه عده پشت میله. همه میان میشینن دیگه. حالا نمی‌دونم شاعر بودن، یه دونه سپاهی بودن، خانوم بودن، شاهد بودن، نمی‌دونم چی بودن. اومدن نشستن. یه اون صف جلو هم کاغذ دستشون بود و یه عده می‌خواستن بنویسن. اونورم که چادر و خانما نشسته بودن، خیلیا گریه می‌کردن. حالا نمی‌دونم واسه چی اینا من بعد یه کم گذشت دیگه همه نشسته بودن، یه خرده مراسم‌ها هستن قرآن می‌خونن، مداحی و اینا، پرده‌ها رفت کنار آقا اومد. خیلی عادی اومد و همه انتظار داشتن الان بشینه سخنرانی کنه.", "من ندیدم بشینه سخنرانی کنه. همه نشسته بودن. سلام کرد و گفت این رهبری خدمت شما، خداحافظ. همه مردم مونده بودن ها. همینجوری گفت آقا رهبری خدمت شما، خداحافظ. نه، می‌خوام تشبیهش به این می‌کنم. بر نداشت گفت آقا رهبری خدمت شما، خداحافظ. خطاب به شما؟ نه به خطاب به همه. من یه گوش من یه جوری اسپیکر‌طور بودم. اصلا جسم خاصی نداشتم. تو همه رد می‌شدم. من مثل فیلم‌ها نبود که اینجوری برم دست بزنم تو ملت. از همه رد می‌شدم دیگه. بعد دیدم اون گوشه کسی هم منو نمی‌بینه.", "از اونجایی که فهمیدم تو صورت ملت نگاه می‌کردم، داشتم اونور رو نگاه می‌کردم. فهمیدم کسی منو نمی‌بینه. یه گوشه بودم بعد دیدم آقا اومد خطاب به همه نشسته بودم. اومد گفت این رهبری خدمت شما، خداحافظ. نه ناراحت بود، نه خوشحال بود، همون حالت عادی که همیشه بود. انگار یه کاری بود عادی. آقا رهبری خدمت شما، خداحافظ. دیگه برگشتم گفتم من چی بنویسم؟ گفت همون که گفتم، رهبری خدمت شما، خداحافظ. و همون پرده‌ای که باز شد هنوز بسته نشده بود رفت. همه مردم مونده بودن. یه عده گفتن برو بابا. یه عده دیگه با عصبانیت پاشودن رفتن.", "گفتن آقا یه عمر ما رو سر کارمون گذاشتن. یه کتاب معلوم نیست چی توش نوشتن با یه امام جلی کلی، کل عمر ما رو مسخره خودشون کرده بودن. برو بابا این همه‌ش الکیه. بعد چی می‌گفتن؟ قبلش قراره ظهور اتفاق بیفته. همه‌ش الکیه. این شبکه‌ها هم که دیدم به به دیگه رهبرشون رفته، همینجور خبرها میومد. بعد همه دیگه شاکی بودن تو حسینیه. هیچکس نبود راضی باشه. همه داد و بیداد. یه عده که دیگه برگشتن فحش دادن."]}, {"title": "بخش دوم: بیرون از حسینیه", "paragraphs": ["بعد دیدم دیگه در رو باز کردم، اومدم بیرون گفتیم چرا اینجوری شد؟ بعد دیدم پام تا اینجا تو گلم. گل که، خب چیز خوبی بوده اگه گل بود. قشنگ کثافت بود. بعد گفتم خب شاید اینجاست. بعد دیدم رفتم بالا بالا کل کره‌ی زمین کثافت بود. کف زمین. بعد مردم تو این کثافت‌ها می‌رفتن سر کارشون، می‌رفتن مغازه تو این کثافت‌ها. بعد خیلی چندشه همون چیزی که اگه بخواید کسی ببینه، خیلی چندشه. بعد دیدم خب آدم نبوده، اونا اکثرا حیوون بوده. خوک بوده، یکی سگ بوده، یکی خر بوده. ویژگی همه‌شون چهارپا بودن. که ویژگی بین همه‌شون بود که چهارپا بودن.", "ولی تو همه تو اون گل و لای داشتن می‌رفتن. بعد دیدم یه آدمی یه نوری تو سینه‌ش بود. حالا اون نوره تشبیهش کنم به نور. مثل اونی که یه جنگل رو تشبیه کنی به برگ. خب این خیلی چیز کوچیکیه. ولی خب دیگه چون کسی ندیده مجبوری که تشبیهش کنم به نور. اصلا اون یه همچین چیزی اومد یه مغازه، بعد دیدم یه مار بزرگ. چندین تا دست و پا داره. این آروم آروم با این حرف زد با این نوره. با این نوره حرف زد یهو پرید بلعیدش. از روز سرش شروع کرد بلعید تا پایین. اینم شد یه حیوونی. بعد خوشحال یه بره شد. اینجوری جفتک می‌نداخت خوشحال بود.", "خوشحال شده بود، خوشحال بود از اینکه بره شده، حیوون شده. بعد دیدم این بلعیدش. اینم تبدیل شد به یه حیوون. آره. خیلی طول می‌کشه. اصلا نگران نباش. قشنگ آره وقت هست دیگه. داری می‌پری می‌دونی؟ اینا رو نپرون. وقت هست. اون نوره که می‌دیدی تو سینه‌م رو نگفتم. آره. الان مغازه رو، چی شد اون مغازه؟ آره یه بار دیگه تعریف می‌کنم. عجله نکن. دیدم یه آدمی در رو وا کرد، رفت. همون گلوله‌ای بود، کف گلوله‌ای. به زور حرکت می‌کرد. رفت مغازه‌دار یه ماری بود، مار کبری دیدین دیگه. بعد کش‌های قرمز رنگ، سبز رنگ.", "بعد از زیر میز چندین چندین تا دم داشت. یه دم نداشت. همینجور اینجوری با این دماش می‌زد تو صورت هرکی دم دستش بود. حالا یه نفر اومده بود. اون یه نفر نور داشت تو سینه‌ش. بعد اومد جلو این ماره شروع کرد باهاش صحبت کردن. این زبونشم می‌آورد بیرون می‌مالید سر و صورت این. با این صحبت می‌کرد. بعد دیگه این کم‌کم می‌اومد نزدیک صورت، نزدیک صورتش. همینجور حرف می‌زد می‌اومد نزدیک. دیگه می‌اومد اینو می‌بلعید. این نوره خاموش می‌شد، این ماره می‌بلعیدش. اینم تبدیل به یه حیوون می‌شد. می‌رفت از مغازه بیرون.", "تو یه پاساژ دیدم یه نفر داشت راه می‌رفت. تو کل این مدتی که دارم تعریف می‌کنم کف زمین کثافته. این آدمه داشت راه می‌رفت تو این. بعد دیدم یه خانمی با پوشش کاملا نامناسب، هستن ها تو پاساژها. این مار ازش می‌چکید مثل بارون. مار از این مارهای کوچولو. همینجوری ازش می‌چکید رو زمین، بزرگ می‌شدن این مارها. این مارها بزرگ می‌شدن، می‌رفتن سراغ اونایی که نور تو سینه‌شون‌ه. اون حیوون‌ها که اون آدم نبودن دیگه. حیوون‌ها می‌اومدن سمت این، این سمت این خانمه. منتها اون ماره می‌رفتن سراغ اونایی که نور داشتن.", "اینا می‌رفتن می‌رفتن سراغ اونا. این نوره به محض اینکه به این خانمه نگاه می‌کرد، این ماره می‌پرید می‌بلعیدش. بعد حالا این یه بخش بوده کسی که نگاه می‌کرد. مثلا دیدم یه نفر داره بازی می‌کنه، اینجوری با یه دستگاه. اینجوری داره بازی می‌کنه این ماره از تو صفحه‌ی تلویزیون دهنش رو وا می‌کنه می‌آد تو صورت این. اینو کم‌کم اینم می‌بلعه. یعنی پای همون بازی اینم یه حیوونی می‌شه. یا مثلا داره یه خبری رو می‌خونه. اینم باز دوباره از تو گوشی می‌آد این ماره بیرون. اینو تبدیل به یه حیوون می‌کنه.", "اون کسایی که نور داشتن می‌اومد سراغشون. اونایی که حیوون بودن که نه. بعد یکی دیگه هم تلویزیون داشت نگاه می‌کرد. این می‌اومد سراغش. کارهای مختلف. اکثر کارها این توش بود حتی. حتی یه سری هم مهمونی‌ها هم بودن که این اتفاق واسشون می‌افتاد. یه آدم مار شکلی وایساده بود. یه جا منتظر بود که این حیوون‌ها با این آدم صحبت کنن. این آدمه که تاثیرش رو گذاشت این بیاد سراغش، ببلعدش. بعد دیدم اینا تموم شد."]}, {"title": "بخش سوم: شهر از بالا و ناوگروه‌ها", "paragraphs": ["بعد حالا اینجا که داشتم می‌دیدم شهر رو از بالا و اینا دیدم یکی یه خبری پخش شده. کلا شبکه‌های ماهواره‌ای دارن می‌گن آقا اینا که دیگه رهبر ندارن. سه تا کشور دنیا، آمریکا و انگلیس و فرانسه همزمان با ایران اعلام جنگ کردن. بعد گفتن آقا سپاه که دیگه اصلا نیرو نداره. هیچ نیرویی نیست. رسماً مقدار نیروی سپاه صفره. هیچی نمونده تو سپاه. موشک‌هامون رو که نمی‌تونیم با دست بفرستیم که بابا، باید آدم باشه، آدم نداریم. این سه تا کشور هم دیدم وضعیت مناسبه، گفتم باید حمله کنیم دیگه.", "بعد خب سازمان ملل گفت شما نمی‌تونید به این بهونه حمله کنید. آمریکا ظرف نصف روز کلاً سازمان ملل رو خاک یکسان کرد. سازمان مللی دیگه تو جهان وجود نداشت. چون خیلی سفت و سخت با آمریکا برخورد کرد، دیگه کلاً نابود شد. بعد اینا، این سه تا کشور تو یه نقطه از اقیانوس آرام قرار گذاشتن. بعد اینا جمع شدن، ۳۸ تا کشتی جنگی، از اینایی که دیدین جنگنده روشه. آره، از اینا ۳۸ تا کف دریا بود. جنگنده‌ها هزاران تا رو هوا می‌رفتن. یه صحنه وحشتناکی بود که اینا بخوان به یه کشور حمله کنن این سه تا.", "بعد هلیکوپترها هم بین اینا، جنگنده‌ها بالا همین جور می‌چرخیدن. آسمون سیاه سیاه. اینا رو هوا می‌چرخیدن، هلیکوپترها هم بینشون. فیلماشونو می‌گرفتن، شبکه‌ها همه توی شبکه‌های ماهواره‌ای، اخبار، تمام اینا پخش شده بود. بعد خب، الان می‌گم. اینکه خب باید یه بهونه می‌داشتن اینا حمله کنن دیگه. این آمریکا دنبال یه بهونه می‌گشتن، چون نمی‌تونست همینجوری به ایران حمله کنه، دنبال یه بهونه می‌گشتن. گفتن آقا ایران زد بچه ما رو نابود کرد. یعنی دیگه ما بچه نداریم.", "اون بچه‌ای که این همه واسش هزینه کرده بودیم بهش می‌گفتن هشپاه خاورمیانه بهش می‌گفتن، آمریکا خطابش می‌کرد. خب این همه پول‌های ما رو بلعید. خب ما الان باید بریم به انتقام اونی که ایران زد اینو نابود کرد، ما بریم انتقام اونو از این بگیریم. بعد اینا همه سمت ایران راه افتادن. ناوگروه‌های عظیم. من قصداً می‌گم الان عکس اونو ببینین، خیلی هاتون اصلاً تعجب می‌کنید، انقدر وحشتناک بود اون صحنه که اون همه داشتن می‌اومدن.", "اومدن سمت ایران، بعد این تمام شبکه‌های ماهواره‌ای یه تصویر سیاه با یه عدد قرمز، ۱۰ روز و فلان دقیقه و تا صدم ثانیه تا ایران. گفتن انقدر مونده تا اینا به ایران برسن. و همه مردم می‌گفتن وای. بعد یه عده دیدم آسمون وا شد. آسمون نه که در بود وا شد. آسمون انگار وا شد واسه یه عده، یه مشت موجود بی‌جنسیت اومدن کنار یه سری از آدما. کنار یه سری از آدما که نور داشتن، یه عده چراغی بود تو دستشون زدن. این سبز شد. اونایی که نور داشتن. نور داشتن، می‌اومد سراغ اونایی که نور داشتن. می‌اومد سراغ همون‌ها این چراغو می‌زد.", "بعد خیلی تعدادشون کم شده بود. تا قبل از اینکه این سه تا کشور با ایران اعلام جنگ کنن، ۴۰۰ و خورده‌ای بودن. بعد از اینکه خب دیگه خبر پخش شد که این سه تا کشور هم دارن میان، ۳۰۰ و خورده‌ای شدن. عدده دو تا سه تاشون چیزی که یادمه، حالا نمی‌دونم عدد دقیقش چند بود. بعد اینا داشتن همین جور می‌اومدن، این ور هم که وضعیت کشور رو هوا. بعد هی من می‌گفتم خب الان چی میشه؟ یعنی جمهوری اسلامی نابود میشه؟ بعد یهو دیدم کف آسفالت خیابونم یه بی ام و کروک داره از اون دور میاد. یه بی ام و کروک بود توش حضرت آقا بود.", "نه عبا داشت، یه لباس عادی. اینجوری یه ساعت هم دستش بود همینجوری. یه جوون مو فرفری هم کنارش، مو فرفری بلند. کنارش بود. هی این گوشیشو نگاه می‌کرد، می‌زد به آقا که کنارش بود می‌گفت نگاه کن اینا دارن می‌رسن. برگرد دیگه واسه چی رفتی؟ که نمی‌رسن. بعد هی می‌گفت باز دوباره می‌گی نمی‌رسن، اینا می‌رسن. می‌خوای چیکار کنی این همه؟ با آقا با اطمینان می‌گفت نمی‌رسن دیگه. بعد این عصبانی شد، فکر کرد این نمی‌فهمه، گوشی رو کوبید زمین. ماشین که بود اینجا کروک بود دیگه، اینجا گوشی رو کوبید زمین. همینجور گریه می‌کرد.", "بعد در همین حد که تعریف کردم، آقا نزدیک ۵۰ بار به ساعت نگاه کرد. دنبال یه ثانیه خاصی بود. تغییر نمی‌کرد. من حتی تاریخ و اون تاریخ و روز و ماه و سال و ثانیه‌شم حتی تو اون ساعت دیدم. الان یادت هست؟ نه. قطعاً. بعد این تو ساعت داشتم نگاه می‌کردم، دیدم آقا دنبال یه ساعت خاصیه. بعد دیدم یه دفعه نگاه کرد سریع زد زیر ترمز، زد ماشینو کنار. درو باز کرد بی ام و قرمز بود. رفت جلوی ماشین، رو کاپوت ماشین اینجوری وایساد. همینجور به خورشید نگاه کرد. ساعت بین هفت تا ۱۰ بود. اون ساعتی که یادمه. وایساد و داشت نگاه می‌کرد.", "بعد گفتم خب این داره چیکار می‌کنه؟"]}, {"title": "بخش چهارم: کعبه و مسجدالحرام", "paragraphs": ["من کنج ماشین نشسته بودم، یهو دیدم زیرم سفت‌تر شد. دیدم کنج کعبه وایسادم. یعنی کعبه دقیقاً، من کنجش نشسته بودم، پام آویزون بود. بعد دیدم همه دارن با لباس مهتاب می‌چرخن. گفتم خب اینجا چه خبره؟ لباس سفید دارن می‌چرخن. همینجور بعد یه دقیقاً یه سنگی پایین پام بود، یه سنگ سیاه. بعد همینجور داشتم نگاه می‌کردم، اومدم پایین. حالا نمی‌دونم چجوری، خیلی بلنده، چجوری اومدم پایین یادم نیست. اومدم پایین و همینجور دیدم دارم می‌چرخم، یهو دیدم بوی به شدت بوی یاس شدید میاد. همینجور دنبال بو می‌گشتم، دیدم یه آقایی با لباس تمام سبز.", "لباسش سفید نبود، کلاً از بالا تا پایین سبز. پوستش یه خورده تیره بود. قدش بلند بود، پوستش یه خورده تیره بود، موشم زده بود بیرون تا این جاها. بعد دیدم داره از اون دور میاد. نگاه کردم دیدم اون درهایی که داشت این داشت می‌اومد. یه شمشیری که سرش این شکلی بود. داشت اینجا بود. یه انگشتر خفن، نگین سرخ بود، این برق می‌زد نگینش. تمام انگشترهایی که دیدم فرق داشت. دست راستش بود. یه عصا هم داشت، یه سبد. یه سبد که توش یه کتاب بود، یه پیرهن خوشبو هم ازش آویزون بود. یه اسب هم داشت، اینجوری چیزشو گرفته بود افسار، چی بهش می‌گن؟", "گرفته بود، اسبش خونی بود. کمرش یه خورده پر خون بود. زیاد، کل کمرش اینجوری دون دون خون بود، ازش هنوزم می‌اومد. اینجوری دستشو گرفته بود داشت می‌اومد. چیزی که نخ گرفته داشت، گرفته بود داشت می‌اومد سمت کعبه. بعد انتظار داشتم خب الان بره دور بچرخه دیگه، نه. صاف رفت وسط جمعیت. اصلاً توجه نکرد به مردم چی می‌گن. رفت وسط جمعیت، گفت آقا با اسب؟ همینجوری می‌اومد وسط، همینجوری داشت می‌رفت. رفت سراغ خود کعبه. اینجوری رفت جلو اون سگه، گذاشت کنار، اینجوری قدشو دراز کرد، به زور پرده رو گرفت اینجوری پیچوند تو دستش.", "کشید پایین، برگشت به پشت، به اون سنگه، اون سنگی که بود. اینجوری تکیه داد بهش، شروع کرد یه جملات عربی رو گفتن. یادم نمی‌آید چی می‌گفت. بعضی اوقات مثلاً یکی واسم می‌گه دوباره یادم می‌آید چی می‌گه. بعد جملات عربی می‌گفت، در مورد امام حسین هم صحبت می‌کرد. منتها تمام دنیا شنیدن. الان شما صدای منو چجوری می‌شنوید؟ شما تو مگزیک بودی همین صدا رو می‌شنیدی. بعد چه می‌دونم، نه تنها تو کره زمین، یه عده تو ماه بودن، فضانوردان، می‌گفتن این صدا از کجا اومد؟ تو ماه هم می‌شنیدن.", "تو کهکشان‌ها، تمام این سیارات، هر جای کهکشان بودی این جهان می‌شنیدی اون صدا رو. نه بلند بود، نه کم. بعد ترجمه نمی‌شد، مثلاً فکر کنید مثلاً فیلمو نگاه می‌کنید ترجمه می‌شه، ترجمه نمی‌شد. زیرنویس هم نمی‌شد، ولی می‌فهمیدی داره چی می‌گه. یه عده تو حموم بودن، یهو این صدا رو می‌شنیدن. بعد می‌فهمیدن. می‌گفتن اِ، این پسر فلانی. بعد می‌فهمیدن چی می‌گه. ترجمه نمی‌شد، می‌فهمیدن. با زبونی که دوست داشتن می‌فهمیدن، اون زبونی که بهتر می‌فهمن می‌فهمیدن. که این داره چی می‌گه.", "بعد رفتم بالا، از کره زمین دور شدم، دیدم این نورا که ۳۰۰ و خورده‌ای بودن، یه عده بودن، یه عده جمع شدن. یه روز یا نصف روز طول کشید. که اینا خودشونو رسوندن به اون نور سبزه. نورش سبز رنگ بود. اینا خودشونو رسوندن به اون نوره. یه روز یا نصف روز شد. بعد همینجوری نشسته بودم کف اون مسجد، چی اسمش؟ نمی‌دونم. مسجد الحرام. مسجد الحرام نشسته بودم، سنگ‌های سفیدی داشت کفش. اینجوری پام دراز بود، اینجوری اینجوری به پشت نشسته بودم اینجوری. بعد دیدم همه جمع شدن دور این مرده، همینجوری دستمو مالیدم رو شونه‌هاش اینا.", "آقا وایساده داره صحبت می‌کنه."]}, {"title": "بخش پنجم: گفتگو در مسجدالحرام", "paragraphs": ["بعد دیدم اومد سمت من. بعد اولین بار که صورتشو دیدم، یه خالی هم داشت. این اومد سمتم. بعد جوون بود، حتی بلند نشدن. همینجوری نشسته بودن، اومد دستمو گرفت بلندم کرد. بعد گفتم جانم داداش، اینجوری جوون بود، گفتم جان داداش چیکار داری؟ جوون بود دیگه، منم عادی باهاش صحبت می‌کردم، همون زبون خودم بود. گفتم چیکار داری داداش جان؟ بعد گفت سلام فلانی پسر فلانی پسر فلانی. همینجوری رفت. ول می‌کردم تا حضرت آدم می‌رفت. که بدون می‌شناسم. که بدونم می‌شناسم. همینجوری گفت گفت گفت گفتم بسه بسه فهمیدم می‌شناسیم. جان چیکار داری داداش؟", "بعد گفت میری واسم آدم جمع کنی؟ گفتم داداش این همه جمع شدن دیگه. گفت نه بازم می‌خوام. گفتم باشه. تو کی خب؟ اسم تو بگو من کیه؟ گفت سید مهدی‌ام. بعد گفتم بفرما، چجوری برم واست آدم جمع کنم؟ گفت حرفایی که می‌گم رو برو بگو به همه. بعد گفتم باشه داداش چی می‌گی؟ بعد شروع کرد واسم تعریف کردن. گفت یه عده تو کشور شما رهبرتونو قبول ندارن. گفت به اینا بگو اونایی که اینا همونایین که نماز می‌خونن. اینا همونایین که منتظرن من بیام. تمام این مدت اصلا نفهمیدم اون کیه.", "اینا هم نماز می‌خونن هم منتظرن من بیام ولی با حکومت رهبر شما مشکل دارن. گفت اینا همونایین که من ظهور کنم میگن آقا اینم جمهوری اسلامی علم کرده. پاشین بریم اینو بزنیم بکشیم کل جهانو نگرفته. گفت همینا حادثه بدتر از کربلا رو واسه من رقم میزنن. اینجا دیدم داره یه اشک دیگه کم‌کم میاد جلو چشمش اینجا. بعد گفتم مگه بدتر از کربلام داریم؟ گفت آره. اگر اینجوری بشه سر من میارن. گفتم بعد ناراحت میشی؟ گفت نه من که اصلا مشکل ندارم. نگران شماهام. یعنی انقدر منو دوست داشت. همه رو. بعد گفت نگران شماهام بعد من می‌خواید چیکار کنید؟", "بعد گفتم خب حالا که این اتفاق نمیوفته به گفته خودت. بعد ادامه داد گفت اینا همونایین که اگر من ظهور کنم میگن آقا اینم جمهوری اسلامی علم کرده پاشین بریم بزنیم اینو بکشیم و همینا حادثه بدتر از کربلا رو واسه من رقم میزنن. بعد در مورد دو تا موضوع دیگه صحبت کرد. در مورد گفت رهبرتون گفت از دو جا بیشتر به کشور شما ضربه نمیزنن. گفت من به رهبرتون گفتم بهتون بگه. گفت از دو جا بیشتر به کشور شما ضربه نمیزنن، یکی حجاب، یکی اقتصاد. اقتصادو که همینجور دارن میزنن. حجاب بود که اشاره کرد به سال ۱۴۰۱ اون اتفاقاتی که افتاد.", "گفت اونجا تو دشمن یه ضربه محکمی به شما زد که اینم خارج از کنترل ما نبود. اینم ما حواسمون داشتیم که اینو فرستادیم. اینا واسه این بود که اون نخاله‌هاتون بریزن. اونایی که به درد نمیخوره. برگشت گفت اونایی که میبینن خب آقا مادرم حجاب داره، بابامم حجاب داره خب پس منم چیز مادربزرگمم حجاب داره خب پس منم حجاب داشته باشم. همینجوری بی‌دلیل. قانون منم حجاب داشته باشم. گفت اینو غلط میکردن اگه حجاب داشته باشن. خیلی جدی گفت. تمام مدت داشت آروم صحبت می‌کرد یهو اونجا صداشو برد بالا گفت غلط میکردن داشته باشن.", "غلط میکردن به خاطر قانون جمهوری اسلامی حجاب داشته باشن. گفت اینو فقط و فقط میراث مادر ماست. شما اینو به سخره گرفتین دارین باهاش این کارا رو می‌کنین تو سطح جامعه. این لیاقت می‌خواد. یه عده‌تون نداشتین گفتین بردارید. بعد گفت اینایی که با حجاب مشکل دارن بگو اینا بریزن من می‌تونم بردارم. چون اینا دلیلی ندارم واسه گذاشتنش. بعد گفتم خب داداش اینا بهشون گیر میدن تو سطح جامعه. گفت به اینا بگو سید مهدی گفته به اینا گیر ندن. بعد گفتم خب الان اونا تو رو میشناسن؟ گفت آره منو میشناسن. بعد گفتم باشه.", "بعد رفت دوباره سراغ مسئله اقتصاد. گفت اقتصاد که قطعاً کم‌کاری مسئولینتونه، در این شکی نیست. ولی خب چرا اینو بهونه‌ای واسه من قرار نمیدین؟ اینو بهونه‌ای واسه ظهور هم قرار نمیدین. گفت آخه نامردا اگه همینم نبود که شما دیگه به من فکر نمی‌کردین. همین نبود که دیگه خب همه چیز فراهمه، زندگی خوب، ماشین خوب، دیگه آقا امام می‌خوایم چیکار؟ بی‌خیالی داریم زندگی می‌کنیم.", "گفت ما تو اروپا مسئله گازو فرستادیم، توی آفریقا مسئله کم‌آبی و گرسنگی و فرستادیم با بیماری، تو استرالیا نژادپرستی، تو ایران اقتصاده که شما اینو بهونه‌ای واسه ظهور هم قرار بدین. ولی گفتم این کم‌کاری مسئولینتونه. بهونه‌ای قرار نیست خب اینو کار نکنن. قطعاً کم‌کاری مسئولینتونه. واسه همینه که رهبرتون هر سال بهش میگم بذارین چیزو این تولید. چون اگه تولید باشه اقتصادتون خوب میشه. که خب هیچ‌وقت نمیشه. بعد ادامه داد گفت این قطعاً کم‌کاری مسئولینتونه. اینو باید درستش کنن. بعد گفت اینم که واسه بهونه واسه ظهور هم قرار بدین.", "بعد گفت ولی اون مسئول کم‌کار رهبر شما نیست. گفت اگه بگو اگر کسی بهتر از رهبر شما بود من انتخابش می‌کردم. نیست. که شما بخوای یه حکومتو ۵۰ سال این فرد اداره کرده، یه همچین انقلابی و که کشورهای ابرقدرت دنیا میشینن میزگردهای به چه عظمت برگزار می‌کنن که فقط بفهمن این رهبر شما کی هست. نامه میفرستن واسه رهبر شما این نمیخونه که بفهمن این چجور آدمیه. نمی‌تونن بهش ورود کنن. تمام درها رو بستیم که بخوان به این رهبر نفوذ کنن. ۵۰ ساله داره این انقلابتونو نگه میداره با ۵۰ میلیون آدم.", "برگشت گفت داداش ۵۰ میلیون نیستیم، ۸۰ میلیون نفریم. گفت نه ۳۰ میلیون نفریتون آدم نیستین. ۵۰ میلیون‌تون آدمین. بعد ادامه داد. بعد گفتم باشه اینا رو هم میگم. بعد در مورد همین دو موضوع بود دیگه. حالا اگر یادم اومد دوباره برمی‌گردم به این موضوع این صحبت‌ها، اشاره می‌کنم دوباره به این موضوع. بعد گفت حالا خودت. گفتم خودم چی داداش؟ اینجوری باهاش خودمونونی رفتار می‌کردم. گفت بیا این دستشو برد پشتش گیتارمو درآورد. گفت بیا نوبت خودته. گفتم داداش می‌خوای واست بزنم؟ خوشت میاد؟ گفت نه بگیر خودت می‌فهمی.", "گفت بیا برو پیش پدرم باهات کار داره. اینجوری آورد جلو، رفتم سمتش گیتارو گرفتم."]}, {"title": "بخش ششم: در اتوبوس", "paragraphs": ["رفتم تو یه اتوبوس. توی اتوبوس بود اینجوری وایستاده بودم. دیدم اِ فلانی، فلانی، فلانی، همه آشناها. انگار گزینش شده بودن. ۱۰۰۰ تا آدم تو اون اتوبوس بودن ولی اتوبوسه عادی بود. اتوبوس ۴۴ نفر جا داره، من ۱۰۰۰ نفر تو اون اتوبوس دیدم. ۱۰۰۰ نفر خاص‌ها. تو اتوبوس دیدم که بعضیاشونم گفتم اینا بودن. بعد اینا رو همه رو می‌شناختم. فهمیدم چه بوی به لیمو میاد. لیمو بویه نه، یه بوی عجیبی. نگاه کردم دیدم بغل دستی‌می یه آدم قد کوتاهه، قدش از خودم هم کوتاه‌تر بود. یه چیز سبز و نمیدونم چیه. سبز داشت، پیرهنش، عمامه سبز داشت.", "پیرهناش تماماً مثل خود شما سفید. بعد نه مثل این عربا چروک و اینا. تمیز، اتو کشیده. حالا بعضی از عربا هم اینجوری هستن ولی اون خیلی مرتب بود. یعنی اتو کشیده، تر و تمیز، قدشم از من کوتاه‌تر هم بود. شکم داشت. نه اینکه تپل باشه، یه شکمش داشت. اینجوری تو اتوبوس اینجوری پاش بود، اینجوری صندلی جلو بود پاشو گذاشته بود، اینجا اومده بود دستش چون این خودش شکم داشت. قدشم کوتاه بود، پوستشم تیره بود. بعد یه ریش بلندی هم داشت. اینجوری نشسته بود، اینجوری پرده رو هم زده بود کنار. بعد گفت خب چطوری آقا یزدان؟ برگشتم گفتم ممنون.", "اینی که اسمم رو گفت دیگه نرفتم سراغ اجدادم دونه دونه بگه. بعد گفت نه شروع کرد گفت از فلانی چه خبر؟ گفتم و میدونست ها، از فلانی خبر داشت. نمیدونم واسه چی از من میپرسید. گفت و بعد گفت واسه چی انقدر کلت تو گوشیه مشتی؟ بعد گفتم کلم تو گوشیه دیگه. بعد گفت اون فیلمی که تو ذهنته هم بساز بد نیست. پرت و پلا میگفت نمیدونم چرا. بعد گفتم تو فیلمی که تو ذهنمه رو از کجا می‌دونی؟ اشاره کرد به اون فیلمه دونه دونه‌شون گفت. گفتم داداش من این فیلمو واسه هیچ‌کس تعریف نکردم حتی. از کجا خبر داری؟ بعد گفت خبر دارم دیگه.", "بعد گفت راستی با گوشی چیکار می‌کنی همش کلت تو گوشیه؟ گفتم داداش این خورده دیگه سنش زیاد بود یه خورده دوز ادب و بردم بالاتر. گفتم آقا حاجی، بهش حاجی میگفتم. گفتم حاجی خب خودت میدونی دیگه. تو خبر داری فیلم تو ذهن من چیه؟ دیگه ندونی با گوشی چیکار می‌کنم؟ گفت ماینکرفت بازی می‌کنی از ماینکرفت چی بهت میرسه؟ برگشتم با یه تن استرس گفتم داداش تو چی از ماینکرفت میدونی؟ گفت خب اول که یه جا اسپان میشی، بعد باید بری اگر شانس بیاری تو بایوم جانگل اسپان شی بتونی راحت دِرت بزنی، چیز وود بزنی بتونی واسه خودت کرفتینگ تیبل درست کنی.", "دیدم کل ماینکرفتو توضیح داد. تا اندر دراگون و بعد بیلدای خفن و فارم و همینجور مونده بودم. بعد گفتم داداش تو چند بار ماینکرفت بازی کردی؟ گفت بازی نکردم تا حالا. گفتم چجوری این همه رو میدونی؟ تو تمام این چند تا رو حفظی. ۱۵ سال باید بازی کنی تا این چند تا رو حفظ باشی. از کجا تو حفظی اینا رو؟ گفت حالا این که به کنار، جی تی ای واسه چی بازی می‌کنی؟ گفتم دیگه در مورد جی تی ای چیزی نمیدونی. گفت اینجوری میگفت، اینجوری میدونم. گفت خب اول که نمیدونم چرا در مورد عکس اولش تا حالا بابات بهت گیر نداده.", "گفت نمیدونم چرا تا الان در مورد عکس اولش که بابات بهت گیر نداده. چرا گیر نداده بهت؟ بعد که خب اول که بازی رو شروع می‌کنی بعد می‌بینی خب اِ فلان جا چیز اولین مرحله رو میری اگه شانس داشته باشی ۶۹ تا مرحله رو میری، هفت تا کاراکترتو وا می‌کنی. دیگه اگه خیلی هم بلد باشی ۱۰۰ درصد کنی که تو عرضشو نداری. تو نمیتونی فعلا ۱۰۰ درصدش کنی. بعد همینجوری ادامه داد جی تی ای هم گفت. بعد گفت خب علاوه بر اینکه حالا تو ماینکرفت وقتتو هدر داده بودی، اینجا علاوه بر اینکه وقتتو هدر دادی گناه هم کردی. گفتم منطقیه دیگه بازی نمی‌کنم.", "بعد گفت خب سوالی از من داری؟ گفتم شاید این فقط در مورد بازی میدونه. بذار برم کهکشان و یه خورده سوالات فیزیک بپرسم. این دیگه اینجا نمیتونه، اینجا قضیه بدتر شد. اینجا رو بهتر میدونه. بعد مثلاً در مورد یه الکترون پرسیدم تو ریزتر از الکترونم که اسمشو نساخته بشر گفت. همینجوری شروع کرد توضیح دادن، گفت مدارش بریزی شکل مثل کهکشان مدل بور و همینجوری موندم دیگه نمیتونستم جوابشو تحمل کنم. هی ازش سوالای متفرقه میپرسیدم، سوالای این‌قدی، جوابای این‌قدی. احساس می‌کردم فکر کن بری از آلبرت انیشتین درباره دمپایی دم‌های ابری بپرسی.", "از اون داشتم یه همچین سوالایی می‌کردم. بعد دیگه نمی‌تونستن جواباشو تحمل کنم. انقدر جوابای درست و گنده‌ای می‌داد. درباره قنا و موسیقی و گفت درباره رویای صادقه هم باهام صحبت کرد. گفت رویای صادقه چیه و اینا. بعد در مورد گفت قنا فلسفه‌های دیگه‌ای هم داره و همین‌جوری باهام صحبت می‌کرد درباره اینا. درباره یه سری از نه درک کردم. تفسیر نمی‌تونم بگم. مثلاً یه نفر بگه خب بیا به من یاد بده، نمی‌تونم. چون نمی‌تونستم حرفاشو درک کنم، این‌جوری انگار فلش زد رفت تو حافظه‌ام. همچین چیزی.", "بعد یه عده خاص واسه یه عده خاصی یه چیزی چیز گفت که حالا دلیل ندارم بگم نگم نمی‌دونم. حالا اگه وقت شد می‌گم. بعد گفت خب حالا حالا شما تصور کن خیلی هنوز مونده تا آخر. اینجا رو تعریف کرد و گفت کاری نداری؟ گفتم نه داداش. گفت سوال نداری؟ گفت سوال گفتم نه سوال دیگه اصلا ندارم. دیگه گفت خب باشه. یه خورده بغلم کرد و گفت خب برو دیگه خداحافظ."]}, {"title": "بخش هفتم: بازگشت به مسجد و حرم", "paragraphs": ["بعد رفتم دیدم دوباره افتادم کف یه مسجدی. بعد دیدم اون آقایی که یه خال داشت رو صورتش، دوباره داره یه جا سخنرانی می‌کنه. یه جوری سخنرانی می‌کرد خب همه می‌گفتن عه فلانی رو نگاه کن خال داره. عین یه کلاس شلوغ بود. هیچ‌کس توجه نمی‌کرد استاد چی می‌گه. همه با خودشون حرف می‌زدن با بغل دستیشون. فلان عه اکسکیوزمی. این‌جوری می‌فرستادیم واسه فلانی. و هیچ‌کس توجه نمی‌کرد چی می‌گه. بعد یهو دیدم آقا ساکت شد، اون آقا. بعد اصلا هیچ‌کس نفهمید که این ساکت شده دیگه حرف نمی‌زنه.", "برگشت به من نگاه کرد گفت یزدان دیدی یه عده توی وقتی رهبر شما سخنرانی می‌کنه یه تابلو می‌گیرن آقا انگشتر، آقا انگشتر. بعد می‌بینی تابلورو دو متر دو متر میندازه بالا که این ببینه. بعد گفت اینا واسه چی این کارو می‌کنن؟ تو انگشتر رهبر شما چی هست که تو صحبت‌هاش نیست؟ من گفتم هیچی. بعد گفت می‌خوای من بگم تو صحبت‌های رهبر شما چی هست که تو انگشترش نیست؟ گفتم نه. نگفتم چون فهمیدم این اون آقایی که تو ذهنم پدر این بود، نه پدرش ها، جدش بود. چون فهمیدم گفتم شما مثل اینکه خانواده‌تاً جمله‌های سنگین زیاد می‌گین.", "نمی‌تونم جواباتونو تحمل کنم. حله داداش نمی‌خوام. فهمیدم منظورش چی بود. بعد اینجا تموم شد و سخنرانیشو کرد. حالا یادم نمیاد تو سخنرانیش چی می‌گفت. بعد دیگه سوار هواپیما شد اومد ایران. بعد دیدم حرم امام خمینی بود. آقا دوباره داشت سخنرانی می‌کرد. گفتم واسه چی دوباره داره آقا سخنرانی می‌کنه؟ واسه چی داره آقا دوباره سخنرانی می‌کنه؟ که دیگه رفته بود که. واسه چی داره سخنرانی می‌کنه؟ نفهمیدم. بعد دیدم امام از ضریحش اومده بیرون، حرم امام خمینی داشت آقا سخنرانی می‌کرد. امام از حرم اومده بیرون داره ضریحشو دستمال می‌کشه.", "داره تمیزش می‌کنه. آقا کشتی‌ها اومده بودن. اون کشتی‌ها. اون کشتی‌ها اصلا کسی دیگه به این توجه هم نکرد برای این قضیه. این‌جوری خودم تو خودم هم مونده. اون با حرکات دست این آقا، اونجا که داشت تو کعبه صحبت می‌کرد، این‌جوری دستشو می‌برد بالا، موج‌های به چه عظمتی می‌اومدن. این هواپیما رو هوا رو اینا این موج‌ها می‌گرفتن می‌بردن. اف ۳۵ واسه این طراحی نشده که بره زیر آب. یه موجی می‌اومد اینو می‌گرفت می‌کوبوند زیر آب. بعد یه عده می‌ترسیدن شیرجه می‌زدن تو آب. گفتن بریم زیر آب. کوسه‌ها می‌اومدن بیرون.", "یادمه یه کوسه اومد دهنشو وا کرد جلوی کشتی رو کند. جلوی کشتی رو کند، کشتی غرق شد تو. یه وضعیت وحشتناکی. آسمون صاف، طوفانی نبود. موج‌ها می‌اومدن بالا. یهو یادمه کشتی رفت، آب خالی شد، اومد تا ته دریا. آب اومد بستش. قشنگ یه درگیری شدید تمام موجودات آبی و آب با اینا بود. که اصلا تو دو ثانیه کارشونو تموم کرد. انقدر وحشتناک بود. این‌جوری کشتی‌ها رو له می‌کرد. این اف ۳۵ ها رو هوا داشتن با سرعت می‌رفتن، یه موج می‌اومد از جلو اینو می‌کشید زیر آب.", "طبیعتاً واسه یه همچین چیزی طراحی نشدن که بتونن واسه یه همچین چیزی دیگه تحمل کنن. اینجا اینا کم می‌آوردن. دیگه اصلا این تموم شد. کسی دیگه به این توجه نکرد به این قضیه که ترکید. بعد این آقا سوار هواپیما شد اومد ایران. این شبکه‌ها که فهمیدن داره میاد سمت ایران گفتن داداش اوضاع خیته. رفتن شبیه روز خبرها گفتن آقا این اصلا اون نیست که واسش دعا می‌کردید ها. این یکی دیگه‌ست به فلان دلیل و فلان دلیل. اصلا امام حسن عسگری نمی‌تونسته بچه داشته. یهو یه همچین چیزایی می‌گفتن تو شبکه‌ها. یه عده هم باور می‌کردن. می‌گفتن راست می‌گه.", "بعد شروع می‌کردن یه جوری که فکر کنن این اون نیست. سریع ماله‌شو می‌کشیدن می‌گفت آقا اصلا نمی‌شه. این اصلا اون نیست که واسش دعا می‌کردیم. به فلان بعد فلان شب باید قرآنو وامیکرد تو تو بی بی سی. قرآنو وامیکردن می‌خوندن روش. به این فلان، فلان چیز، فلان روایت اصلا وجود نداره امامی که همچین چیزایی می‌گفتن. یا واسه ما فلسفه قرآن وامیکردن. بعد دیدم حالا دوباره این آقا رسید به ایران. بعد دیدم آقا داره بالا سخنرانی می‌کنه. امام هم داره ضریحشو تمیز می‌کنه. اون پایین هم مملو از جمعیت.", "یهو دیدم یه آدم کوشولو، این کلا کوشولو بود ها، قد کوتاه نه، اون کلا کوشولو بود. این‌قدر. تمام ابعادشم کوشولو بود. بچه نبود، کوشولو بود کلاً. یه ژسه دستش بود. از اون ور پرده‌ها رو زد کنار، آقا اینجا بود، این پایین. خیلی دور. بالای حرم بود، این پایین. زد کنار گفت قیام کنید. این بادیگاردا آقا گفتم داداش تو چجوری با ژسه اومدی تو؟ اصلا راه نمیدن. این بادیگاردا گنده، اومدن جلوی این کوشولوهه، این همین جوری ها. بعد این بادیگاردا می‌خواست اینو هل بده، یهو دیدم یه دست این‌جوری اومد رو شونه این قد کوتوله، حاج قاسم بود.", "اومد جلوی این بادیگاردا این‌جوری موند. اومد جلو گفت برو کنار. این‌جوری اومد تو دل جمعیت شکافتند. آقای تولایی و چه می‌دونم آرمادیوردی و دیگه شهید حججی‌زاده اینا همه این‌جوری شونه به شونه یه صف تشکیل دادن تا آقا. اینجا همه دونه دونه چیده بوده یه صف تشکیل دادن تا آقا. شونه به شهدای معروف. بعد یه چندین تا هم اونجا بودن. یه آقای دیگه مثل آقای تولایی بود. اونجا من هر کاری کردم ندیدم چهره‌شو. که الان دیگه می‌فهمم اون کی بود. نگاه کردم نمی‌فهمیدم. یه چندین نفر دیگه هم هستن فقط لباساشون یادمه.", "یکی لباس ملبانی داشت، یکی لباس آبی داشت. اینا هنوزم چهره‌هاشون یادم نیست. بعد همین‌جوری دیگه صف تشکیل دادن تا آقا. دیگه جمعیت اون اینجا جمعیت پر بود، این‌جوری صف تشکیل دادن تا اون بالا. خالی شد دیگه جمعیت اون اصلا. بعد یهو همین مونده بودم خب چیکار دارن؟ این‌جوری واسه چی صف تشکیل دادن وسط اینجا؟ این آقایه لباس سبزه اومد تو. اینجا تازه ژسه کنارش. همون، عه فلانیه. بابا محمد پسر فلانی. گفت محمد چه تاکسی تلفنی سر کوچه ما. داداش تاکسی تلفنی چیه؟ این کابابی سر کوچه ما بود. بابا این مدیر مدرسه ماست. همه یه چی می‌گفتن.", "بابا این فلانی نیست، بابا مدیر مدرسه ماست. همه می‌گفتن. بچه کوشولوهه تو بغل مامانش داد می‌زد عمو شکلات. اون بچه کوشولوهه نوزاده این‌جوری این‌جوری دست می‌زد. این‌جوری حتی چششم وا نکرده بود این‌جوری دست می‌زد. بچه دو ماهه چشم وا نکرده که. این‌جوری دست می‌زد. اومده بود آقا تو. بعد خب انتظار دارین آقا صفه تا رو به آقا. اینجا هم اون اون جوونه. خب آقا این صفو ادامه بده برسه به آقا. نه. از وسط این صفی که شهدا تشکیل دادن شکافت رفت سراغ مادر شهدا. مادرش شهدا دیگه آقا رو دیده بود دیگه همین‌جوری گریه می‌کرد.", "دیگه پسرشم دیده بود شهید بود. دیگه داشتن با آب قند جمعش می‌کردن. بعد دیگه مردم می‌گفتن الان آقا رو ببینه تصمیم تا این پاره می‌کنه. اومد بالاش مادر شهید این‌جوری شد. گفت عه. بابا نریمان تو پسر فلانی نبودی؟ من زمستون و حیاط هم یخ می‌زد می‌آوردی به ما نمک می‌دادی؟ این‌جوری می‌گفت. حالش خوب شد و گفت بابا این نمک می‌اومد به ما می‌داد حیاطمو تمیز می‌کرد واسم. اون بچه‌ش نبود دیگه. می‌گفت تو می‌اومدی حیاط منو تمیز می‌کردی زمستونا یخ می‌زد. بعد می‌رم سراغ دونه دونه مادر شهدا.", "تمام مادر شهدا تو حرم دیگه هیچ‌کدوم نبود که نرفته باشه سراغش. برگشت تو صف رفت سراغ آقا. بعد دیگه همه میرن بغل آقا، آقا اومد بغل این. و بغل اینو یه خورده صحنه رمانتیک بعد آقا یه سری پرونده‌های عظیم و چه می‌دونم یه چیزا پرچم اینو داد دست این جوونه. بعد پرونده‌ها رو گذاشت، این نشست. گذاشت رو میز. بعد گفت فلانی، فلانی، فلانی، فلانی بیارید. این ۳۰۰ و خورده‌ای رفتن تو دل جمعیت فلان مسئول فلان جا رو پیدا کردن آوردن. به گفت فلانی تو واسه این کارت باعث شدی فلان کار بیفته. بعد مردم باعث شدن فلان‌قدر، فلان‌قدر گرون شه.", "بعد فلان‌قدر مردم به خاطر کم‌کاری تو مردن. بعد یه جوری باهاشون صحبت می‌کرد توی بن‌بست گیرشون می‌انداخت. می‌گفت کاری کردی پنج نفر بمیرن. این مسئول هم می‌گفت آره. می‌گفت خب حله. شلیک می‌شد از دور. به همه مردم صدا گلوله رو بشنون داد بزنن، جیغ بزنن. همه دست می‌زدن. خوشحال بودن زدن اینو کشتن. یه عمر مردم منتظر بودن این بمیره. بعد مسئول رده بالایی هم بود. اینجوری اینم مرد. ۱۰ نفر بودن اینا رو دونه دونه گفت نفر بعدی. نفرای آخر دیگه خودشونو خیس کرده بودن چون می‌دونستن سر راه فراری ندارن.", "همینجوری نگاه می‌کردن نمره راه فراری بودن. اینا هم دیگه کارشون تموم شد و مردم خوشحال. بعد خوناشونم رو زمین ریخته بود دیگه ولی خب تمیزش کرده بودن. بعد باهاشون یه سری صحبت‌ها رو کرد و رفت."]}, {"title": "بخش هشتم: عراق و دکه نگهبانی", "paragraphs": ["برگشت رفت سمت عراق. رفت سمت عراق یه مسجدی بود اونجا. اونجا رو یه عده کامیون اومدن گفت اینجا خونمه. برگشت گفت خب اینجا خونمه. گفت خب یه دوشکا و اینا رو بذارید اونجا. همینجوری من خونه رو نگاه می‌کردم. مسجد سل، نمی‌دونم چی بود اسمش. اسمش هر موقع می‌شنوم یادم میاد. دیگه هیچ‌وقت یادم نمیاد دوباره. بعد گفت اینجا خونمه درستش کنید. همه اومدن فرش انداختن و دوشکا رو بردن و بعد به منم برگشت گفت آقای یزدان یه دکه می‌ذارم دم در برو اونجا تو وایسا. گفتم دم از این نگهبان‌ها دیدین؟ اینجوری اینجوری داره یه دکه همینجاست.", "گفت برو اونجا. بعد گفت کلیدم از این بگیر. گفت این کیه؟ این یه آدم خیلی پیر. چجوری زنده موندی؟ یه ذره دیگه فسیل جدا بود. خیلی پیر بود. یعنی بالای ۵۰۰ سالش بود دیگه انقدر پیر بود. گفتم کلید اینجا دست توئه؟ گفت آره هر موقع خواستی بنده رو واسهت وا می‌کنه. گفتم باشه هر موقع خواستم درو وا کن دیگه. درو وا کردم من رفتم تو دکه وایستادم. بعد سویچ کلا سویچ اونجا دست اون بود. دست خود مرد هم نبود، دست این بود. بعد دوشکا رو گذاشتن و این هر روز واسه این سوار پیاده پیاده سوار چیز نمی‌شد، یه چیز دیگه یادم.", "پیاده می‌رفت و یه مسجدی بود که یه مکعب شکل بود، یه گنبد داشت رو گوشش. یادم نیست مسجد چی بود. مکعب شکله، یه هرمی داره. دو سه تا ضریح هم داره. بعد من نمی‌دونم یه گنبد زرد داره اون گوشه، اینو همه اون گوشه. بعد اونجا می‌رفت. بعد این پیاده می‌رفت تا اونجا. می‌رفت اونجا اون جوونه برمی‌گشت. نه اونجا می‌رفت کاغذها رو امضا می‌کرد و بعد خب الان یه مسئول بخواد بره یه جا سوار ماشین اسکورت تا اونجا پیاده با دو نفر با یه ژست پیاده می‌رفت تا دیگه جمعیت. اون زمان هنوز حکومتش کل جهان نشده بود.", "همینجوری می‌رفت سمت اونجا، مردم سلام می‌کرد، می‌اومد بغلش. بعد می‌گفت واقعا ترورت می‌کنن؟ گفت نه فعلا نمی‌کنن. می‌گفت فعلا نمی‌کنن. می‌رفت سمت اونجا. بعد دیگه بعد یادمه بی‌بی‌سی داشت خبر می‌گفت، اون میز گردشون اگه دیده باشید هست. اینجوری اینجوری داشت خبر می‌گفت دستش می‌لرزید. این ۳۰۰ و خورده‌ای دم در کاخ بی‌بی‌سی بودن. یعنی یادمه این داشت خبر می‌گفت اینجوری اومد رو میز، اینجوری دستشو گذاشت رو میز گفت داداش خبر تموم شد ببرمت آقا منتظره. این خبرشو گفت گذاشت اینجوری دستشو آورد جلو. دستبند زدن بردنش.", "هشت ماه نشد اینا کل دنیا رو گرفتن. بعد شما فکر کن الان همین مسی، شما بخوای پاشی بری ببینیش می‌تونی؟ نه نمی‌ذارن که بخوای رد شی از اون همه بادیگارد بری ببینیش. یعنی آقا شما می‌تونی پاشی بری ببینی؟ چون من می‌خوام آقا رو ببینم. همینجوری کلمو کلتو بندازی پایین بری ببینی. نمی‌شه که. باید کلی دنگ و فنگ داری. اونجا نه. من اصلا اجازه نداشتم کسی نذارم بره تو. یکی داشت رد می‌شد گفت بذار برم یه سلامی هم بکنم. گفت می‌شه برم تو؟ گفتم بیا برو تو. بعد اونجا شلوغ نبود مثل حرم بری بچسبی بگذاری وای چقدر شلوغ و شلوغ نه.", "می‌تونستی همینجوری بشینی با آقا صحبت کنی. وقتش خالی بود. همیشه هم در وا بود. می‌اومدم صحبت می‌کردم مردم. یه چیز خاصی نبود اصلا. تو بگی مگه می‌شه آقا رو ندیده باشی؟ همینجوری خب ندیدی پاش برو ببین. رایگانه. سوار تاکسی شو. تاکسی بیا برو. پول هم نمی‌خواد بدی. برو. اینجا اصلا پول دیگه معنا نداره اونجا اصلا. آدم به خاطر اینکه بیکار نباشه پا می‌شد می‌رفت کار می‌کرد. تو خونه روانی می‌شد. بعد دیگه گونه‌ای در معرض انقراض نداشتیم. آدما با‌شعور شده بودن. آشغال نمی‌ریختن. یه که حد آشغال هم خیلی کمتر تولید می‌شد.", "غذاها درست درمون شده بود دیگه. خونه‌ها درست حیاط‌های خوب و اینا داشت دیگه بچه‌ها توی خونه آپارتمانی، چه می‌دونم نقلی اینا اصلا نبودن. ماشین آدم ماشینی که دوست داشت سوار می‌شد. نه به خاطر اینکه پولش نمی‌رسه بیاد مدل پایین‌تر. ماشینا همه توی رنج بودن. آقا مثلا این ال‌سی‌دی نداره برای اون آدمایی که دوست ندارن. دوست داری خب بیا برو اون رو بردار. سویچ‌ها اینجوری یه آدم می‌رفت سویچ هم همینجوری رو دیوار بود. سویچو برمی‌داشت ماشینه براش می‌رفت. کسی هم بهش نمی‌گفت چرا. اصلا باید همین کارو می‌کرد. بعد یه همچین حکومت خفنی.", "طبیعتم طبیعت بودا. اصلا طلوع آفتابش یه شکل دیگه بود. فرداش خفن بود. بعد آدمایی که مرده بودنم می‌اومدن. اینا تا یه هشت ماه دیگه اینو از استرالیا، اندونزی همینجوری بگید تا آمریکا و برزیل همه تحت سلطه یه نفر بود. کل دنیا، کل کره زمین."]}, {"title": "بخش نهم: مهمانان", "paragraphs": ["بعد دیگه بعد یهو من تو دکه بودم همینجوری دست کلم تو گوشی داشتم می‌چرخیدم. بعد یهو دیدم یکی از این ۳۰۰ و خورده‌ای اومد گفت زد به شیشه. گفتم جان؟ گفت مهمونی داری؟ من اینجوری کلم دوباره رفت تو گوشی. گفت مهمونی داری فلان و فلان و فلان. نشنیدم چی می‌گه. بعد اینجوری زد رو شونم. تمام مدت که اسما رو گفت نفهمیدم کیا رو گفت. بعد اینجوری زد رو شونم گفت ۱۴ منهای یکم میان ها. گفتم باشه بابا. چی می‌گی؟ گفتم باشه برو. بعد اینجوری گذاشتم یه دو ساعت گذشتم یه خانوم با یه آقا.", "خانومه یه اینجوری دست به پهلو آروم آروم با این مرده داره میاد. قدشونم بلند. رفتن تو. بعد دیدم پشت سرش یه آدم که یه کشتی به نامش بود. می‌فهمیدم، نمی‌دونم از کجا فهمیدم یه کشتی به نام اینه. با سویچ این کسی که سویچ اینجا دستش بود رفیق بود. این اومد رفت تو. بعد اون خانمه و آقا. بعدش دیگه ترتیبش یادم نمیاد. یه آدم روی یه فرش، فرشه رو هوا با یه مشت حیوان رفت تو. گفتم مگه اون فیلمه تو دیزنیه رو چی بود؟ سوار قالیچه می‌شیم می‌ریم. گفتم مگه اون فیلمه است چجوریه؟ با یه مشت حیوان داره می‌ره تو.", "اینم رفت تو و دیگه اینجا دیگه چندین نفر دیگه هم رفتن و یه نفر هم دست پدرش رو گرفته بود، به پدرش می‌گفت ایوب. این دست پدرش رو گرفت رفت تو. همینجوری می‌رفتن تو و بعد همینجوری گذاشتم یه خانوم متوسطی. صورتشو اصلا ندیدم. اون چندین نفر اینجا بودن، این خانومو دیدن گریه کردن. شروع کردن زیر گریه. این خانوم سلام کرد رفت تو. گفتم داداش واسه چی گریه می‌کنی؟ گفت تو کشور ما پر چادره. خب بیا اونجا هم بشین گریه کن. چادری گریه داره؟ نگاه می‌کرد گفت نفهمیدی کی رو دیدی؟ گفتم برو بابا. اصلا توجه نکردم چی می‌گن.", "بعد همینجوری گذشت یهو دیدم یه آدم با اسب داره با چه عظمتی میاد. اسبش اندازه خاور بود. یه مشک داشت رو دوشش اینجوری می‌زد روی این اسبش می‌اومد دور. بعد اینجوری گفتم داداش آروم دیدم یه این دستش از اینجا کلا خونیه. حتی رو لباسش خون معلوم بود. انقدر غلیظ بود خونش. اینجا خونیه. اون دستش تا اینجا. اینجاش خونیه کلا. این داشت می‌زد می‌اومد اسبو. گنده بودا. اسبش اندازه خاور بود. داداش اینجوری آروم زد قدش رفت تو. از رو در وا نکردم اینجوری. از رو این پرید با اسب. چقدر گنده این. این رفت تو. گفتم عجب آدمایی پیدا می‌شن.", "یکی گریه می‌کنه، یکی میاد دستش خونیه. بعد دیدم ۱۳ نفر دارن از اون دور میان. گفتم این چقدر صورتش خوشگله. اینجوری سر آوردم بیرون سلام کرد از اون دور. نرسیدم اول. اصلا اینجوری کله اومد بیرون، سر اومد بیرون سلام کرد. سلام کرد اومد دست داد و من تنها کسی بود که تو خواب فهمیدم کی بود. فهمیدم حضرت رسول بود. اینجوری نگاه می‌کردم. نمی‌دونم. بهم گفت یادت تو خونم راه افتادی؟ تو خونم راه افتادی اینا. گفتم آره. یزد تو مکه راه افتاد. مدینه. مدینه. راه افتاده. اولین جایی که راه رفت اونجا.", "بعد اومد اونجا گفت یاد اونجا راه افتادی اینا. بعد شروع کرد صحبت کردن و بعد یه خورده گله کرد. اینجوری گفت گفت این داعشی‌ها بیشتر از شما مسلمون‌ها یاد من بودن. گفت شماها یه عده حداقلن اونها به خاطر من قشلاق می‌کنن چجوری بهشون بگم واسه من حداقل بمیرن بیان با من غذا بخورن. بعد شماها حتی به من توسلم نمی‌کنید. بقیه رو چسبیدین. یه خورده هم ما هم هستیم آقا. کل این دین رو ما آوردیم. شما ما رو فراموش کردین. فقط بلدین تا اسم ما میاد صلوات بفرستین. بعد اینجوری گله کرد و گفت اینم بهشون بگو.", "این خنده اصلا برداشته نشده ها با خنده گفت. ولی خب به هر حال ناراحت بود. گله داشت. بعد اینجوری خدافظی کرد و اینا بعد هم یه خانم چادری گفت سلام پسرم. سلام حاج خانم بفرمایید. بعد دوباره این آقا قد کوتاهه اومد. گفت سوال می‌گفتم نه سوال ندارم سوال ندارم حاج آقا برو تو. گفت سوال داری؟ آره دوباره گفت سوال داری؟ همه سلام کردن. گفت سوال داری گفتم نه حاج آقا سوال ندارم بفرما تو. بعد یهو دیدم یه آدم بلند قد بلند. بوی خوب گفت اینجوری لپمو بوسید سلام عمو جون. منم سلام اینجوری رفتم باهاش. گفتم عجب بویی داشت.", "یهو دیدم که دست گذاشت رو شونم برگشتم دیدم یا ابوالفضل این چرخ و شکل تره. بعد گفت خشک گذشت اربعین؟ گفتم سلام علیکم. گفت علیک سلام چند بار سلام می‌کنی؟ بعد گفتم شما کجا بودی؟ کجای اربعین بودی؟ گفتم موکب‌ها بودی؟ گفت موکب خریه. گفت اون اون تاولی که رو پات زد خوبه؟ گفتم نه هنوز بالا درد می‌کنه فکر کنم. بعد اینجوری همین صحبت کرد گفت فلانی چه خبر؟ خیلی زحمت کشیدی تو اربعین ها. کاروان سراغ می‌گرفتم. همینجوری داشتم به قیافه‌ش نگاه می‌کردم. گفتم اینجوری اگه من می‌خوام استایلمو اونجوری کنم که اصلا نمیشه.", "زاویه فکم اونجوری نیست اصلا. همینجوری نگاه می‌کردم حسرت می‌خوردم این انقدر خوشگله من نیستم. همینجوری نگاه می‌کردم غرق قیافه‌ش بودم. همینجور غرق قیافه این آقا بودم. آره گفتم اصلا که این شبیه این نمیشم کلا. همینجور غرق قیافه‌ش بودم و اینا بعد یه خورده گذشت گفتم داداش تو پسر شاه بودی؟ خود شاه بودی؟ چون می‌دونستم این آدم‌های گذشته‌ان. چون نادر شاه، افشار و کوروش هم دیدم رفتن تو. آره بعد گفتم اینا زمان خودت چی بودی؟ پسر شاه بودی؟ حتما مردم زمانت باید خیلی باهات خوب رفتار کرده باشن خوشگلی. این لبخندش کلا ناراحت شد.", "یه چهره غمگینی گرفت. این یقه‌ش تا اینجا بود. دکمه رو وا کرد دیدم خون زد بیرون. یه زخم عمیق اینقدر. دور سرشه. نتونستم نگاه کنم. بعد اینجوری سرمو آوردم پایین دوباره دست گذاشت رو شونم برگشتم دیدم دوباره آورده بالا. یعنی خب طبیعتا باید اینجوری بکنه بعد دوباره بذاره نه سریع. بعد اینم یه خورده اینجوری حال و احوال کردیم اینم رفت تو. رفتن رفتن اینم بعدی هم یه آدم رفت. این یه آدم دیگه رفت و یه دستش یه دختر سه ساله بود. دست این آدم که پشت این آقا بود یه دختر سه ساله بود. اینم سلام کرد رفت تو.", "همینجوری رفتن رفتن رفتن یهو دیدم یه آقایی اومد مو حنایی بلند. لهجه مشهدی. گفت چطوری فلانی؟ گفتم این چقدر آشناست. همین تو رو کجا دیدم؟ بعد گفت بابا این همه اومدی خونم. کجایی؟ اونجا چون که فامیل‌های ما مشهدی‌ان. گفتم لابد یکی از فامیل‌های پیچیده مشهدی مونه. بعد گفتم خونت کجاست؟ گفت سمت حرم. گفتم چه خوش شانسی ها. گفتم آقا بهت رو کرده آخه اونجا خونه داری. بعد اینجوری صحبت کرد گفت سراغ گفت بگو اونها کم میان. گفت فلانی تو خارج آرزوشه یه بار بیاد خونه من. بعد فامیل‌های تو نمیان.", "بعد گفتم عجب خونه‌ای داری لابد حتما دلشون می‌خواد بیان. گفتن لابد دلشون می‌خواد بیان زیارت. بعد خندید گفت اونجوری خدافظی کرد اینم رفت و اینا. آخرین نفر که اومد اینجوری بزرگ و شیک اومد تو گفت پسرم توئه؟ گفتم حاج آقا خیلی‌ها توئن. هزار نفر توئن. برو شاید بتونی پسرتو پیدا کنی. من با خوشحالی دوید رفت تو. بعد دیدم دوباره برگشتم دیدم دوباره از همون اول. اون رسولی که فهمیدم دیدم یه خورده اینجوری گلوشو گرفت رفت بغل این آقایی که یه دونه خال داشت رو صورتش رفت بغل این. اینجوری آروم شد گلوش. عقب می‌سوخت.", "این خانومه هم اینجوری دولا راه می‌رفت. رفت بغل این آقا اینم دوباره صاف شد کمرش. اون یکی هم این یکی هیچی‌ش نبود. هیچ مشکلی نداشت. رفت بغل این و اونم رفت یه گوشه. بعد همینجور این یکی هم رفت. این یکی هم رفت این چیز شد حالش بد بود. این رفت بغل این هم درست شد. این حالش خوب شد. اون یکی هم زخمش درمون می‌شد. همینجوری دونه دونه می‌رفتن خوب می‌شدن. بعد همینجور موندم گفتم خدا رو شکر دیگه این همه آدم رفتن تو دیگه تموم شد."]}, {"title": "بخش دهم: کهکشان‌ها و نور", "paragraphs": ["یهو دیدم مثل آبشار آسمون از اون جلو ریخت زمین. دیدم یه مشت موش بی جنسیت با شیپوری به چه عظمت بود. طبل و اینا اومدن زمین. دیدم همه هر کی تو بود اومد بیرون. هیچ کس تو نموند. همه اومدن بیرون کی به کی. همه گریه و اینا. گفتم داداش کسی مونده؟ نگهبان حضرت رسول که بالاتر نداریم دیگه منتظر کیت بیاد. اینجوری بعد برگشتم دیدم این آبشاری که وا شد یه نوری اومد منو برد. این نوره رو خب هر کی رو می‌بینی تو داری سعی می‌کنی تجزیه تحلیلش کنی. این مغزم داشت می‌اومد تو دهنم بفهمم این کیه. نمی‌تونستم بفهمم. می‌اومدم بفهمم رد می‌داد مغزم.", "نمی‌تونست بفهمه. کهکشان‌ها رو از دور می‌دیدم. دیدم همه این داره همه رو داره این کنترل می‌کنه. این بند کفشی که از روی کفش شما می‌افته یهو بیرون این می‌انداخت. این همه دونه دونه الکترون‌ها رو می‌گرفت اینجوری می‌چرخوند. همه کهکشان‌ها رو مریخ رو دست این بود. همه رو داشت کنترل می‌کرد. کهکشان. بالاتر از کهکشان هنوز بشر کشف نکرده. تو یه ماده عجیبیه. کل این کهکشان‌ها همینجوری به یه پیوند خاصی می‌رسی بعد از این پیوند دیدم یه گرد به چه عظمت به یه گاز عجیبی پر شده. از اون‌ها هم هست.", "باز این تو یه مکعب به چه دایره به چه عظمت تره. همینجوری اینا گنده می‌شدن. گفتم داداش چیزهایی که تو خلق کردی رو من نمی‌تونم بفهمم. دیگه من آخر عمرم بخوام به این فکر کنم بسه. دیگه اصلا به تو نمی‌رسم. این چیه؟ بعد این خیلی دوست داشت آدم‌ها رو. همه رو ها. حتی اونی که می‌گفت آقا این وجود نداره. اینو دوست داشت. دوست داشت این برگرده. این بچه‌ای که با این بود مثل یه مادر بود. بعد تا وقتی بچه‌ش باهاش بود این بچه رو دوست داشت. این بچه‌ای هم که ازش دور بود هم دوست داشت. این آدم‌هایی که میگن آقا ما اصلا قبول نداریم اینا.", "حتی اینا رو هم دوست داشت واسشون می‌فرستاد کارگر. می‌گفت اینا بچه‌مه مگه می‌تونم بهش توجه نکنم؟ مادر حالا حاضره دو دقیقه پیش بچه‌ش نباشه. این حاضر نیست دو دقیقه پیش بچه‌ش نباشه. همیشه. همیشه هواشو داره. بعد اینم چیزی ازش بخواد بهش میده. اگه به صلاحش نباشه نمیده. یعنی تا حالا نشده چیزی از این بخوای این بگه نه چون آدم بدی بهت نمیدم. میده. اگه هم نده یه جای دیگه بهت میده. حالا دوباره تعریف می‌کنم. همینجوری می‌برد. بعد تا وقتی با این بچه کاری نداشت که تا این بچه خوبش کار نداشته باشه.", "اگر این بچه بده می‌اومد سراغ این بچه خوبه دیگه هیچی. یه راه فراری نداشت این بنده خدا. بنده نبود دیگه کلا. این آدم هیچ راه فراری نداشت. این جا داره سال‌ها گریه کنم واسه این آدمی که بخواد این بلا سرش بیاد. راه فرار نداره."]}, {"title": "بخش یازدهم: جنت و آتشفشان", "paragraphs": ["بعد اینم اومد و دیدم افتادم کف یه خاکی. دیدم اینجا چقدر خوبه. رنگ‌هاش با آدم حرف می‌زنه. خاکشو برداشتم ناخواسته خاکشو خوردم. این همه زعفرون بوده چرا خاکش؟ اینجوری خاکو ریختم رو هوا اینجوری تبدیل به پروانه شد. رفتن. گفتم اینجا کجاست؟ دیدم یه موش بی جنسیت اومد دستمو گرفت بلندم کرد گفت خوش اومدی به جنت. گفتم اونجوری خونه ماست؟ جنت آباد. بعد اینجوری خندید گفت اینجا هر چی بخوای می‌تونی بخوای. اینجوری گفت هر چی می‌خوای می‌تونی بخوای. گفتم یعنی چی؟ گفت بیا چیزی بخوا. یه خنده گفتم برو بابا. گفت خب یه چیزی بخوا.", "اینجوری گفت بوگاتی شیرون می‌خوام. اومد جلو هل نداد افتادم رو کاپوتش. بلند شدم گفتم بعد برای شما گفت این چیزی که تو می‌خوای فورد موستانگه. اون بوگاتی شیرونه. اون چیزی که تو ذهنم بود آورد. گفتم عه درو وا کرد من گفتم بعد آناناس می‌خوام. می‌بینم داره می‌خوره تو سرم یه چیزی. برگشتم دیدم عه درخت اینجا کی در اومد؟ این شاه حاج آورد پایین خودش میوه رو ول کرد میوه افتاد تو دستم. دست نصف شد تو دستم آناناسه. خوردم اون طعمی که دوست داشتم می‌داد، نه اون طعمی که حالا آناناس عادی می‌ده. می‌تونست بده. ها.", "من گاز می‌دادم اون تموم می‌شد. گفتم یه گاز دیگه بزنم طعم پیتزا بده. گاز زدم طعم پیتزا می‌داد. گفتم هرچی به گفتم هرچی بخوام، گفتم مردم اینجا میان چی می‌خوان؟ گفت یه اکثراً یه سری بانوان محترم می‌خوان یا شراب. گفتم خب داری؟ گفت بیا. گفتم نه بابا حرامه نمی‌تونم. گفت بیا. اینجوری به زور لیوانو داد دستم کمر باریک. گفت بیا بخور. اینجوری آورد خوردم. دیدم داغ شد بدنم. همینجوری دستم تبم رفته بود بالا افتادم کف زمین. اینجوری داشتم اینجوری سرم رو هوا حال می‌داد. گفتم وای عجب حالی می‌ده. من چرا تا الان نمی‌خوردم؟", "بعد گفت نه اینجا مال ما بهتره. اینا تو اگه بخوای پیدا کنی تو زمین تهش اینو پیدا می‌کنی. خوردم دیدم اه چقدر دوزش پایینه. وایمیستم همینجا میام می‌خورم. بعد گفت اینا خونه‌های فلانی رو نگاه. گفتم عه چه خونه‌هایی. اینجوری ستون‌هایی که مثلاً می‌تونم برج ایفل چقدره مثلاً؟ ستون‌های اون خونه‌ها اندازه اون بود، مال یه نفر. ختم و حشم داشتن، آدمای خوب اینجوری. یه نفر می‌آی غذا امروز واسه شما مرغ. گفت مرغ دوست ندارم. گفت پیتزا بیا. هرچی دوست داشتی.", "خونه‌ها اینجوری اینجوری اینجوری سنگ‌های زینتی اینجوری آویزون شده بود، نور می‌زد به این پخش می‌شد. یه صحنه دراماتیک. هوام همیشه خوب بود. بعد گفتم اینجوری دیوارها رو چسبیده بودم همینجوری طلاها رو لیس می‌زدم. طعم خوبی می‌داد. همینجوری دیوارهاشو لیس می‌زدم. بعد می‌گفت بیا جاهای دیگرم نشونت بدم. گفتم نمی‌خوام. نمی‌خوام برگردم هیچ جای دیگه. من واسه اینجا طراحی شدم. بابا اون چیه؟ این چیه آخه آدم بخواد با اون باشه؟", "یه روز کمرش درد می‌کنه، یه روز پاش درد می‌کنه، باید غذا بخوره، بره دستشویی، بره سرویس، بره حمام، خودشو تمیز کنه، ناخوناشو بگیره. بابا چی آخه؟ اینجا جاییه که من باید باشم. واسه اینجا طراحی شدم. این چیزی که تو منه واسه اینجاست. همه چیزش نگاه کن، همه چیز اینجا با من جور در می‌آد. بذار باشم دیگه. به زور اینجوری کف زمین چنگ زدم کشوندم. بعد گفت یه سریا آدما میان اینجا. گفتم یه سریا دیگه‌شون کجا می‌رن؟ سرمو اینجوری چرخوندم دیدم یه جا آتشفشان به چه عظمت. آتشفشان اینجا جلوش تپه‌ست. عظمت داشت.", "مذاب می‌افتاد بالا یه سنگ مذاب، می‌افتاد رو صورت یه آدم. اینجاش یه خرده ترسناکه حالا. اینجوری می‌افتاد این صورتش سیاه می‌شد، این پوستش سیاه می‌شد، پوستش اینجوری مثل کاغذی که آتیش می‌زنی، پوستش سیاه می‌شد می‌رفت. استخونش تق تق ترک ورمیداشت استخون دماغش، می‌رفت تو چشاش خالی می‌شد، خون می‌زد بیرون. می‌رفت اینجوری سقف دهنش می‌افتاد پایین این سنگ مذاب، می‌اومد رو زبونش، نمی‌تونست حرف بزنه، چونش می‌افتاد بیرون. بعد می‌گفت آب بدین. این این یه سری موجودات این شکلی، شاخوشون شبیه بتمن بود. اینشنشون افتاده بود.", "بعد این موضوع من همه‌شونو تو فیلما دیدم. تو فیلمای مارول همه اینا هستن. کپی خودشونو. این موجودی که اونجا دیدم همه هستن تو فیلمای هالیوودی. اینجوری زد اون تو توی یه بطری داشت. اینجوری گفت بیا آب. گفت نمی‌خوام. این مذابو ریخت تو دهن این. اینجوری رفت از تو سینه‌هاش سوراخ شد زد بیرون مذاب. خون می‌زد بیرون. بعد هم یه عده یه نفره بودن می‌رفتن بالای این آتشفشان. با زور از رو نبرده اومد دست و پاشون درد می‌کرد، داغ بود. تاولای انقدی می‌زد کف دستشون.", "می‌رسیدن بالای این، یکی اینجوری با یه اینجوری شبیه نووایا می‌زد پشت این می‌افتاد. شانس می‌آورد می‌افتاد تو مذابه که باز بازم اینجا شانس نمی‌آورد. اگه می‌افتاد کنج آتشفشانه، اینجوری می‌افتاد استخونای پشت از پوستش پاره می‌شد می‌زد بیرون. از وسط نصف می‌شد. با اینکه نصف می‌شد جون داشت. پاش می‌سوخت، صورتش تو اون سنگلاخا تیکه پاره می‌شد. اینجوری نگاه کردم نمی‌تونستم نگاش کنم. سریع سرمو برگردوندم. تو همین قد که دیدم فهمیدم این همه رو. بعد گفت مادر پدرام اگه بچه‌شون بره اونجا حاضر نیستن برن سراغ بچه‌شون. گفتم قطعاً.", "گفت اینا حاضرن، میگن آقا اینجا که آدما زنده می‌مونن. بچه اومد بیرون به پاش می‌افته، عذرخواهی می‌کنه ولی حاضر نیستم الان برم کمکش. مادر پدر حتی حاضر نیستن بچه‌شون برن اونجا، برن حتی نگاه کنن به اونجا. میگن بذار بسوزه. ما رو مهم نیست. اصلاً مهم نیست به اونجا نگاه کنن انقدر صحنه وحشتناکه. بعد گفتم اینجا اینجا کجاست؟ گفت اینجا فعلاً اینجا. اونجایی گفت بعد از قیامت شما می‌رید اونجا. گفتم یا ابوالفضل اونجا چقدر خفن‌تره. دیدم یه چشمه داره، چشمه اینجوری آب می‌جوشه. اینجوری آبشارهای خوشگل، پرنده‌ها.", "پرنده‌ها صدای عجیبی می‌دنا. نمی‌گم صدای پرنده‌ها اینجوری که جیغ می‌زنه یکی. صدای اینجا صدای بدی می‌داد. اونجا صداها خوب. اینجا زیر درخت می‌شینی، باد خنک می‌آد، می‌شینی هر غذایی دوست داری می‌خوری، هرچی دوست داری به اون چشمه مردم نگاه می‌کردن. بعد دوباره این آقا قد کوتاهه، گفتم اینو نگید بیاد سمت من. دوباره می‌خواد از من اگه سوالی داره ازم بپرسه. دیدم این مرده دم اون چشمه، آدما میان. می‌گفتن این فلان دین رو داره. اینجوری یه لیوان داشت می‌گفت بیا. تشنشون بود همه. بعد آقا این مسلمونه.", "این لیوانو شوت می‌کرد اون ور، دستشو می‌گرفت می‌گفت بیا. می‌رفت تو دستش همه می‌خوردن. اونایی که مسلمون بودن. اون رو بقیه لیوان داشت. اونایی که مسلمون بودن می‌گفتن این کار کرده. اینجوری دستشو می‌آورد بالا می‌گفت بیا. هرچی تو دستش آب می‌خوردن. از دور نگاه می‌کردم دیدم یه سری کتاب اینجوری اینجوری. اینجوری کتاب شبیه تشبیه پرنده می‌تونم بکنم. کتاب رفتن سمت این مرده. دیدم دوباره حضرت دستور داد می‌آد سمت این. بعد گفتم نگاه کن چقدر آقا اینو دوست داره، می‌ره همه‌ش سمت این.", "اگه رفت سمت این و دیدم دوباره این آقایی که یه خال داره رو صورتش از این ور داره می‌ره. این کتابا از این ور، این از این ور. دارم می‌رم سمت اون. بعد یه اینجا دوباره این فرشته بلندم کرد. گفت خب خوشت اومد از اینجا؟ گفتم نگو دوباره می‌خوای به زور برگردونیم اونجا. اینجوری گرفت بلندم کرد انداختم زمین."]}, {"title": "بخش دوازدهم: بازگشت به دکه و شیپور", "paragraphs": ["دوباره برگشتم تو اون دکه. بعد دکه گفتم من برگردم اونجا. نمی‌خوام هیچ جا. اصلاً بدم می‌آد. بعد گفت دم اینجا خوبه ها. ولی خب گفتم خوشم نمی‌آد از اینجا. بذار برگردم اونجا. اینجا نگاه می‌کردم دیدم یه آدم نیم‌رخ، تماماً نیم‌رخشو می‌دیدم. هیچ‌وقت تمام‌رخشو ندیدم. همه‌ش نیم‌رخ بود. اومد جلو با صدای شبیه زامبی می‌ریخت. صدام می‌آد. اومد نزدیک گفت می‌خوام برم تو. یه گندی هم می‌آد. درو می‌گفتم بیا برو تو بابا. اینجوری رفت تو. بعد بعد برگشتم پشت نگاه کردم دیدم عه اصلاً اون نیم‌رخ نداره. نصف دهنه با یه دونه چشم.", "بعد یه دونه گوش. اینا کلاً نصف صورت داشت. اینجوری اینجوری راه می‌رفت می‌رفت تو. بعد گفتم عه چرا دوباره دیدم یکی دست اینجوری سرم اینور بود. یه دونه دست می‌زنم رو شونم دوباره برگشتم. دیدم دوباره اون نگاه. گفتم عه باز دوباره تو خوشگله اومدی که. بعد گفتم زخمت هم که خوب شد دیگه الان راحتی. بعد گفت نگفتی هر و این خودش گذاشته. گفتم به جان خودم خوش گذشت. تو فقط بگو یکم مونکبا بودی که انقدر فعالی تا تاول پای همه رو می‌دونی. بعد گفت حالا خودت بعداً می‌فهمی. اینم رفت تو. گفتم عجب.", "بعد دیدم اینی که اون بالا، جایی که خاکش طلا می‌زنه. من تو گفتی گذاشتی این بره تو؟ گفتم این خوشگله؟ گفت نه دجال. گفتم دجال کیه؟ بعد گفت اون جلویه، اون که یه دونه چشم داره. گفتم آره دیگه من اجازه ندارم کسی نذارم بره تو. همه باید برن تو. من اینجوری گفت، اینجوری دستش چونتش می‌خواست بگیره خاک تو سرم ولی نگفت. بعد اینجوری گفت اینجوری برداشت یه شمشیری، همون شمشیری که اینجوری بود. بهش گفت نمی‌دونم زولچی چی. اینجوری گفت بیا. بیا برو سراغش. گفتم من برم سراغ اون؟ من ازش می‌ترسم. بابا نگاه کن دستم چقدر لاغره.", "برم سمت اون که اصلاً نمی‌شه. اون منو می‌خوره. گفت بیا برو. به زور شمشیر رو گرفتیم دیگه حالا نفهمیدم چجوری اونو گرفتیم. گرفتیم تموم شد دیگه. این مرد خوشگلم اومد رفت حکومتشو کرد تموم شد. رفتن رفتن رفتن چندین نفر دیگه هم اومدن. نمی‌دونستم این چقدر گذشت. گفتم اون نور خفنه. اون که دیدم اونجا. گفتم اومد آساب مثل آبشار شد. اون اومد منو برد. نتونستم بفهمم چیه. یه نامه‌ای تو زرورق به یه فرشته داد. اونجا فهمیدم این یه فرشته‌ست انقدر خفن بود. این عظمتش از تمام فرشته‌ها بیشتر بود.", "نشسته بود یه جا این نامه رو وا کرد اینجوری دید. نامه رو گذاشت دیدم خم شد یه شیپور به چه عظمت برداشت اینجوری گذاشت تو دستش. نامه رو خوند فوت کرد توش. فوت کرد توش این زمین، این مریخ. اومد توش. نصف زمین رفت. شما فکر کن داری نگاه می‌کنی، مریخ می‌آد تو صورتت. یعنی آدم مفقودالاثر می‌شد، شانس می‌آورد. پودر می‌شدن آدما. نیمه بعد دیدم زمین اینجوری ترک ورمیداشت به چه عظمت. یعنی اندازه یه شهر ترک ورمیداشت. هرچی آشغال و آدم توش دفن کرده بودن می‌نداخت بالا. این کیسه‌ها بالا قل می‌خورن رو هوا.", "این آدمه از تو قبر انگار دراومده بود اینجوری می‌رفت رو هوا. انگار زمین می‌گفت این چیزایی که فرستادی تو من باز خودتون. نمی‌خوام. همینجوری می‌نداخت برن. آب می‌زد بالا. چنان آب می‌رفت بالا که تو آسمونو نمی‌تونستی ببینی. قیافه‌های وحشتناک. چهره‌های وحشتناک اومدن و آدما رو می‌زدن می‌کشتن. فکر کنید این خونه بود، این زمین. خونه یهو خوب زیرم کو؟ اینجوری زلزله می‌اومد. خونه جا می‌موند از اینکه بریزه. رو زیرش کلاً می‌رفت. زیرش می‌رفت پایین بعد خونه می‌ریخت. کاخ‌هایی که مردم کلی واسشون سرمایه‌گذاری کرده بودن.", "مردم آرزوشون بود خب آقا این فلان میشه، پس این اومد زمین پودر شد. جلو چشم یارو دونه دونه آجرهاشو پودر آورده بود ساخته بود این اومد پایین با خاک یکسان شد. بعد بعد اومدم آوردم بیرون تو کهکشان بودن دیگه. دیدم دو تا سگ یارو اومدن زمین و له کردن. دیگه چیزی از زمین نموند. دستمو بردم زیرش، گفتم این چیه؟ گفت این اورسته. گفتم برو بابا این که خاکه. بیا، رفت. کجاش به اورست می‌خوره؟"]}, {"title": "بخش سیزدهم: سوره واقعه و حسابرسی", "paragraphs": ["بعد دیدم صدای سوره واقعه میاد. سوره واقعه میاد دیدم تصویر تار شد، سیاه شد. دیدم اینجا کجاست؟ دیدم پام اینجوری بسته‌ست، دستم هم بسته‌ست. تصویر سیاه، اینجا کجاست؟ دستمو به زور پاره کردم، پامم پاره کردم، یه پارچه دورم بود، اینو جر دادم. سرمو آوردم بیرون، این پارچه چرا سفیده؟ خاک ریخت تو. اینجوری خاک ریخت تو، خاک‌ها رو زدم کنار، رو سنگ‌ها اینجوری اینجوری. این سنگ‌ها رو هم زدم کنار، رسیدم به یه چیز سفیدی بود. زدم شکوندم، گفتم اینجا چقدر شبیه قبره. بعد چشمم اسمم، قبرمه. بعد دیدم ابوالفضل بلند شد.", "دیدم چه خاک مرده‌ای داره. اینجا که زمین نیست. زمین که به فنا رفت. چیزی نمونده ازش. اینجا کجاست؟ اومدم بیرون، همینجوری دیدم ملت دارن قبرهاشونو می‌شکونن میان بیرون. شما میری لبه دریا تا یه جایی آبو می‌بینی. دیگه یه جاییش دیگه چشمت کار نمی‌کنه ولی می‌دونی آب هست. من تا یه جای دیگه آدما رو نمی‌دیدم ولی می‌دونستم که آدم هست. همه بودن. یه جا سگ سگ‌هاشو نمی‌شناخت. انقدر شلوغ، همه همه، همه اینجوری. اینجا چیه؟ از بالا اینجوری میاره کی میره؟ اینجا کجاست؟ این شلوغ. کی به کیه؟ اینجا چه خبره؟", "بعد یهو دیدم یکی می‌زد فرشته‌ها، بعد که فهمیدم فرشته‌ان، یکی می‌زد پشتش یه کاغذ زیر بغلش. از پشت انگار بهشون پسی می‌زنه، نامه رو میده زیر دست چپش. اینجوری هولشون می‌داد تو اون جمعیت. یه عده هم می‌اومدن اینجوری خدمت شما. خودش برمیداشت می‌برد زیر دست راستش. اینجوری. یه عده هم بعد گفتم اینا همه دفتر دارن، دفتر من کو؟ بعد گفت یکی تازه گفت این دست منه. گفتم خب بده. گفت نه هنوز کامل نیست که. بعد گفتم خب اینجا چه خبره؟ دیدم اون نور خفنه اومد یه استیج داشت. ۱۴ تا شبیه صندلی بود. ۱۴ نفر اومدن نشستن.", "اینم اومد نشست رو اونجا، اون نوره. گفت دونه دونه آدما رو کشید بالا. تمام ثانیه‌های عمرش، یه پلک زدن هم نمی‌افتاد. اینا رو همه رو برای همه، خودش همه آدما رو نشون می‌داد. خب فلان کارو کردی، فلان کارو کردی، فلان کارو کردی، خب الان فلان کارو. یه نمره ۲۰ از من خواسته بودی. فلان دلیل بهت ندادم. ۱۸ تا خونه به نامت کنم خوبه؟ گفت آره یه نمره ۲۰. گفت نه راضی نیستی، ۲۰ تا. گفت دیگه نمی‌خوام. یعنی راضیش می‌کرد. یه نمره ۲۰ نداده بود، ۲۰ تا خونه بهش داد. اینجوری راضیش می‌کرد. اونایی که تو دنیا نمره ۲۰ نداده بود. نه نه.", "یه نمره ۲۰ واسه درساش خواسته بود. بعد گفت تو از من خواستی، من به این دلیل بهت ندادم. ۱۸ تا خونه واست کافیه؟ گفت خونه‌هاش اینجا از کاخ‌های اینجا سرویس بهداشتی‌ام نسبت به کاخ‌های اونجا. بعد گفتم اینجا ۱۸ تا بودن بسه. یه نمره ۲۰ قابله. گفت نه هنوز یه خورده ناراحتی، ۲۰ تا خونه. گفت دیگه نمی‌خوام. گفت بیا برو. بعد همه جا من یه آدم اومد که اینجوری می‌کرد. چرا؟ چون یه صحنه‌های وحشتناکی نگاه می‌کرد. کار کاملاً گناه انجام می‌داد. بعد اینجوری می‌گفت ای کاش نمی‌دید. داشت دعا می‌کرد ای کاش نمی‌دیدید هیچ‌کس اینجاها رو.", "خب اینجایی که هیچ‌کس نمی‌بینه دیگه. واسه همه مردم دنیا پخش شد. یه نفر نبود تو کره زمین ندیده باشش دیگه. آبروش قشنگ رفت. بعد اینجوری اینجوری، خب تو که می‌دونستی. آره دیگه. خب هیچی برو. آدم‌های معروفی مثل ایلان ماسک که این دنیا کلی واسه خودشون دفتر و کبکبه داشتن، رفتن یه خونه‌های آشغال اونجا به درد نخور. تو اونجا خونه آشغال نداشت. یعنی دیگه کمترین خونه‌اش یه خونه خوب اینجا بود ولی خب نسبت به اونجا چیز بدیه که آدم یه همچین چیزی داشته باشه. فرستادشون اونجا. یه عده هم که اصلاً هیچی، بفرست اون ور.", "بعد یه سبزی فروش خونه‌اش از اون ایلان ماسک خیلی خفن‌تر بود. گفت این بدبخت هر موقع اذان می‌شنید سریع نمازشو می‌خوند. برو اونجا. برو اونجا که غم نباشه. اونجا خفنه. جا خفنه. یه عده هم می‌اومدن بالا یهو یکی از این ۱۴ تا می‌گفت این با منه. اصلاً به حسابش رسیدگی نمی‌کرد. گفت برو اونجا خفنه. یهو یکی دیگه از اون می‌گفت این با منه. یکی اومد بالا هر ۱۴ تاشون گفتن این با منه. حالا بعداً بگم کی بود. هر ۱۴ تاشون گفتن این با منه. نوره گفت بشینید بابا این با منه. تو بیا برو اونجا. همه رو اونجا خفنه. چه‌ها درجه‌بندی داشت.", "بعد تموم همینجور دارن میان، دیگه دیدم منتظر بودم نوبت من شه. بعد می‌گفتم خب من الان فلان جا، فلان جا نشه. خدایا یکی از این ۱۴ تا واسه من رزرو شه. من نیاز دارم. بعد بعد گفت خب، دیدم زد رو شونم، گفت خب بسه دیگه. گفتم چی بسه؟ گفت برو واسه مردم تعریف کن چیزهایی که دیدی. گفتم چی دیدم؟ بعد گفت برو تعریف کن. دیر یا زود همه‌شون اینا رو می‌بینن. برو بگو آماده باشن. اون موقع پرونده‌شون رو بدیم زیر دست راستشون. بعد گفتم چی میگی؟ اینجوری فشار نیاورد از دل اون خاک."]}, {"title": "بخش چهاردهم: بیداری و بخش پایانی", "paragraphs": ["اومدن دیگه تو تختم بیدار شدم. اینجا دیگه بالاخره خوابم تموم شد. اینجا دیگه کلاً یه خواب بود. آره اون نماز صبح هم که یه دو سه تا قسمت ریز سریع بگم. بعد شما هر چی هست ما دوست داریم گوش بدیم. اصلا نمی‌شه. این‌قدر در این‌قدر بود. بعد گفت می‌خوای ببینی چه‌جوری؟ ببینم چه‌جوری شده؟ بعد یهو گفتم ببینم چی دیدم جوراب نداشتم کف یه خاک داغ. سریع این‌جوری پامو کردم که بره زیر خاک. این‌قدر داغ بود. از باد یه خرده از اون دور باد می‌اومد شنا رو هوا. از اون دور یه سری خیمه‌ها رو دیدم. وسطش یه دونه خیمه سبز رنگ، این‌ور همه قرمز.", "این‌جور وسط دیدم صدای شمشیر داره از اون دور می‌آد. بعد این مرد گنده با اسبش داره می‌دوئه سمت اون رود و اون ته. رفتم باهاش این‌جوری. داشت می‌رفت اون دور رفتم باهاش. بعد رفت این‌جوری مشکو وا کرد، می‌گم یه عده میان این‌جوری دست به آب نخواستم. من می‌گم به آب فکرم نکرد. این‌جوری مشکو کرد تا پر کرد. این‌جوری آبو این‌جوری می‌کرد می‌ریخت. مشکو پر کرد گذاشت انداخت رو شونه‌ش. بعد سوار اسب شد نمی‌رفت سراغ کسی. این‌جوری اگه این لشکر بود فکر کن این لشکر می‌رفت عقب. فکر کن کلاً این لشکر یه نفر جرئت داشت بیاد جلو این.", "که آخرشم نفله می‌شد. قشنگ آسفالت می‌شد. گنده بود می‌اومد جلوش اصلاً دیگه خورشید رو نمی‌دید. بعد همین‌جوری نمی‌تونستم بیام نزدیک این. همه رو با تیر می‌زدن از دور. اینم هیچی نمی‌شد. بعد این یه جا مشک داشت کم‌کم می‌افتاد، این دستشو آورد بالا مشکو بکشه بالا یکی زد زیر این دستش. این دستش کنده شد رفت بالا. براش مهم نبود. انگار نه انگار دستش بود. رفت بالا. مهم نبود. با این دستش گرفت. این دستشم که آورد بالا زد. یکی از این‌ور زد. دیگه داشت می‌افتاد از رو اسب. به زور خم شد مشکو گرفت رو هوا با دهن.", "مشکو گرفت خم شد این گنده بود اسب پاش لیز خورد. اسب افتاد سریع دویدم پای اسبو بریدم که این نتونه بره. این اصلاً اسب براش مهم نبود. این تو دندون اون آدم به اون گندگی این نخشو گرفت، اون چیزشو گرفت و همین‌جور می‌دوید. دست نداشت ولی کسی جرئت نداشت پایین که این دست صداش بره نزدیکش. می‌دوید. همین سریع می‌دوید. می‌رفت همه از دور تیر می‌زدن. یکی می‌خورد تو سرش. می‌خورد تو پهلوش از این‌ور در می‌اومد. اصلاً براش مهم نبود. می‌دوید سمت اون چادورا. سریع. بعد هر چی می‌زنن هیچی نمی‌شه. یهو یکی تیر رو زد وسط مشک. وایستاد.", "دید این‌جوری خم شد که آب نره. این‌جوری خم شد دولا دولا دوید. باز گفتن آقا به مشک بزنید. با مشک بزنید این وایمیسته. زدم به مشک دیگه این‌جوری دوید یه قطره آب تش مونده بود می‌خواست برسه. دیگه همون قطره آبم رفت. مشکو ول می‌کرد می‌رسید. چیزی نمونده بود. نرفت. همین‌جور موند. دیگه اونجایی که دیگه این‌جوری مشک دهنش بود این‌جوری افتاد رو دو زانو. دیگه اینجاشو نمی‌تونم تعریف کنم که سر این بنده خدا چه بلایی آوردن. همین‌جور مثل این این‌جوری عین سگ‌های هار دیدین سریع می‌دوئن پاچه بگیره از دور این زانوشو افتاد زمین دویدن.", "همه دویدن می‌پریدن از بالا. هرکی هرچی داشت. یه عده از دور سنگ می‌زدن. که فقط برسه. دیگه اینجاشو نمی‌تونم تعریف کنم. یکی این قسمتش بود دیگه. و این قسمتش هم اینجا. یادمه این آقایی که لباس سبز داشت، این با یه عده از این سیزده تا خورده‌ای رفت سمت یه جایی. حتی رنگ خاکشم یادم نمی‌آد اونجا کجا بود. یه جا با اونا رفتن. داشتم می‌رفتم یهو دیدم این یه نفر مثل بادبادک این‌جوری منو گرفته اون موجود بی‌جنسیت. این‌جوری گرفته بود گفت کجا داری میری؟ نمی‌ذاشتم برم. اون رفت. این آقا رفت من گوشم با اونا رفت. دیگه هیچی رو نمی‌دیدم.", "بعد هم این آقا به مادرشون سلام کردن. همین که سلام کرد دیدم این سیزده تا افتادن زمین خاکو می‌ریزن رو سرشون. گفتم خب رفتن حرم چیز بدی نیست که بذار برم. همین‌جوری می‌گفت این‌جوری اونجا دو تا بودن. یکی که کلاً مأمور من بود همیشه باهامون بود کل اون مدتی که باهام بود. یکی دیگه هم بود گفت این نمی‌دونه. گفت نه بابا این منظورشون نوره بوده. اون گفته بیاید اینا رو بهش نشون بدیم. بره تعریف کنه. این‌جوری باهاش صحبت می‌کرد. هیچی نمی‌دونه. این‌جوری گرفته بود اینجا هم بود دیدم."]}];
+
+    const FONTS = [
+      { id: "'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif", name: "وزیرمتن (Vazirmatn)", desc: "مدرن، تمیز و بسیار خوانا" },
+      { id: "'Noto Naskh Arabic', Tahoma, serif", name: "نوتو نسخ (محلی + آنلاین)", desc: "حروف‌چینی رسمی و کتابی" },
+      { id: "'Noto Sans Arabic', Tahoma, sans-serif", name: "نوتو سنس فارسی (محلی + آنلاین)", desc: "ساده، روان و مدرن" },
+      { id: "'Noto Kufi Arabic', Tahoma, sans-serif", name: "نوتو کوفی (محلی + آنلاین)", desc: "هندسی و مستحکم" },
+      { id: "'Amiri', Georgia, serif", name: "امیری (Amiri)", desc: "قلم کتابی کلاسیک و نسخ اصیل" },
+      { id: "'Scheherazade New', Georgia, serif", name: "شهرزاد (Scheherazade)", desc: "قلم ادبی نرم و چشم‌نواز" },
+      { id: "'Gulzar', 'Amiri', serif", name: "گلزار (Gulzar)", desc: "حس خوشنویسی و نستعلیق مدرن" },
+      { id: "'Readex Pro', Tahoma, sans-serif", name: "ریدکس پرو (Readex Pro)", desc: "متوازن برای مطالعه طولانی" },
+      { id: "'Lalezar', Tahoma, sans-serif", name: "لاله‌زار (Lalezar)", desc: "درشت و نمایشی" }
+    ];
+
+    const THEMES = [
+      { id: "cream", name: "کاغذ کاهی", bg: "#f6eedb", fg: "#2a2118" },
+      { id: "sepia", name: "سپیا", bg: "#efe0c1", fg: "#3b2a1a" },
+      { id: "light", name: "سفید روشن", bg: "#ffffff", fg: "#1c2026" },
+      { id: "night", name: "حالت شب", bg: "#171b22", fg: "#d7dde6" }
+    ];
+
+    function getDefaultFontSize() {
+      return window.innerWidth < 600 ? 15 : 16;
+    }
+
+    const DEFAULTS = {
+      font: FONTS[0].id,
+      fontSize: getDefaultFontSize(),
+      lineHeight: 1.95,
+      align: "justify",
+      theme: "cream"
+    };
+
+    const state = {
+      pages: [],
+      tocPages: [],
+      // spread 0 = closed front cover
+      // spread 1..contentMax = open book spreads (or single pages)
+      // spread contentMax + 1 = closed back cover
+      currentSpread: 0,
+      singleMode: window.innerWidth < 860,
+      userOverrodeMode: false,
+      font: DEFAULTS.font,
+      fontSize: DEFAULTS.fontSize,
+      lineHeight: DEFAULTS.lineHeight,
+      align: DEFAULTS.align,
+      theme: DEFAULTS.theme,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      soundEnabled: true,
+      bookmarks: [],
+      isFlipping: false,
+      uiHidden: false,
+      pageW: 420,
+      pageH: 600
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("persian_book_prefs_v2") || "{}");
+      if (saved.font) state.font = saved.font;
+      if (saved.fontSize) state.fontSize = saved.fontSize;
+      if (saved.lineHeight) state.lineHeight = saved.lineHeight;
+      if (saved.align) state.align = saved.align;
+      if (saved.theme) state.theme = saved.theme;
+      if (typeof saved.soundEnabled === "boolean") state.soundEnabled = saved.soundEnabled;
+      if (Array.isArray(saved.bookmarks)) state.bookmarks = saved.bookmarks;
+      if (typeof saved.lastSpread === "number") state.savedSpread = saved.lastSpread;
+    } catch (e) {}
+
+    let _saveTimer = null;
+    function savePrefs() {
+      clearTimeout(_saveTimer);
+      _saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem("persian_book_prefs_v2", JSON.stringify({
+            font: state.font,
+            fontSize: state.fontSize,
+            lineHeight: state.lineHeight,
+            align: state.align,
+            theme: state.theme,
+            soundEnabled: state.soundEnabled,
+            bookmarks: state.bookmarks,
+            lastSpread: state.currentSpread
+          }));
+        } catch (e) {}
+      }, 350);
+    }
+
+    function toPersianNum(n) {
+      return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    // Synthesized Realistic Paper Turn Sound
+    let audioCtx = null;
+    function playFlipSound() {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const duration = 0.24;
+        const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.28;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(2400, audioCtx.currentTime + duration * 0.6);
+        filter.Q.value = 1.2;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start();
+      } catch (e) {}
+    }
+
+    function setUiHidden(hidden) {
+      state.uiHidden = hidden;
+      document.getElementById("topbar").classList.toggle("hidden-ui", hidden);
+      document.getElementById("bottombar").classList.toggle("hidden-ui", hidden);
+      document.getElementById("stageWrapper").classList.toggle("expanded", hidden);
+      document.getElementById("btnShowBars").classList.toggle("visible", hidden);
+      computePageDimensions();
+      paginateBook();
+    }
+
+    function computePageDimensions() {
+      const sw = window.innerWidth;
+      const sh = window.innerHeight;
+      if (!state.userOverrodeMode) {
+        state.singleMode = sw < 860;
+      }
+
+      const availH = sh - (state.uiHidden ? 32 : 146);
+      const availW = sw - (state.singleMode ? 48 : 80);
+
+      let pageH = Math.max(360, Math.min(availH, 760));
+      let pageW;
+      if (state.singleMode) {
+        pageW = Math.max(270, Math.min(availW, Math.round(pageH * 0.72), 540));
+      } else {
+        pageW = Math.max(310, Math.min(Math.floor(availW / 2), Math.round(pageH * 0.72), 490));
+      }
+
+      state.pageW = pageW;
+      state.pageH = pageH;
+
+      document.documentElement.style.setProperty("--page-w", pageW + "px");
+      document.documentElement.style.setProperty("--page-h", pageH + "px");
+
+      const spread = document.getElementById("bookSpread");
+      spread.classList.toggle("single-mode", state.singleMode);
+      document.getElementById("layoutLabel").textContent = state.singleMode ? "تک‌صفحه‌ای" : "دوصفحه‌ای";
+    }
+
+    function getCurrentFirstPageNum() {
+      const backIdx = getBackCoverSpread();
+      if (state.currentSpread === 0) return 0;
+      if (state.currentSpread >= backIdx) return state.pages.length + 1;
+      return state.singleMode ? state.currentSpread : (state.currentSpread - 1) * 2 + 1;
+    }
+
+    function getBackCoverSpread() {
+      if (state.singleMode) return state.pages.length + 1;
+      return Math.ceil(state.pages.length / 2) + 1;
+    }
+
+    function paginateBook() {
+      const prevFirstPage = getCurrentFirstPageNum();
+      const padH = window.innerWidth < 600 ? 40 : 60;
+      const padV = window.innerWidth < 600 ? 86 : 100;
+      const innerW = state.pageW - padH;
+      const innerH = state.pageH - padV;
+
+      const box = document.getElementById("measureBox");
+      box.style.width = innerW + "px";
+      box.style.fontFamily = state.font;
+      box.style.fontSize = state.fontSize + "px";
+      box.style.lineHeight = state.lineHeight;
+      box.style.textAlign = state.align;
+
+      const pages = [];
+      const tocPages = [];
+
+      CHAPTERS.forEach((chap, cIdx) => {
+        tocPages.push({ title: chap.title, pageIndex: pages.length + 1 });
+        let currentHtml = `<h2 class="chapter-heading">${chap.title}</h2>`;
+        box.innerHTML = currentHtml;
+
+        chap.paragraphs.forEach((para) => {
+          const words = para.split(" ");
+          let remaining = words;
+          let isFirstChunkOfPara = true;
+
+          while (remaining.length > 0) {
+            const pClass = isFirstChunkOfPara ? "" : "no-indent";
+            const testHtml = currentHtml + `<p class="${pClass}">${remaining.join(" ")}</p>`;
+            box.innerHTML = testHtml;
+
+            if (box.scrollHeight <= innerH) {
+              currentHtml = testHtml;
+              remaining = [];
+            } else {
+              let lo = 0, hi = remaining.length;
+              while (lo < hi) {
+                const mid = Math.ceil((lo + hi) / 2);
+                const partial = currentHtml + `<p class="${pClass}">${remaining.slice(0, mid).join(" ")}</p>`;
+                box.innerHTML = partial;
+                if (box.scrollHeight <= innerH) {
+                  lo = mid;
+                } else {
+                  hi = mid - 1;
+                }
+              }
+
+              if (lo === 0) {
+                pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1 });
+                currentHtml = "";
+                box.innerHTML = "";
+              } else {
+                const fitted = remaining.slice(0, lo).join(" ");
+                currentHtml += `<p class="${pClass}">${fitted}</p>`;
+                pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1 });
+                currentHtml = "";
+                box.innerHTML = "";
+                remaining = remaining.slice(lo);
+                isFirstChunkOfPara = false;
+              }
+            }
+          }
+        });
+
+        if (currentHtml.trim()) {
+          pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1 });
+        }
+      });
+
+      state.pages = pages;
+      state.tocPages = tocPages;
+
+      if (typeof state.savedSpread === "number" && !state._restoredInitial) {
+        state._restoredInitial = true;
+        state.currentSpread = Math.max(0, Math.min(state.savedSpread, getBackCoverSpread()));
+        renderSpread();
+      } else {
+        goToPageNum(prevFirstPage);
+      }
+    }
+
+    function renderFrontCoverHTML() {
+      return `
+        <div class="cover-page">
+          <div class="cover-frame">
+            <div class="cover-ornament">۞</div>
+            <h1 class="cover-title">دفترِ خاطرات و رؤیا</h1>
+            <p class="cover-subtitle">نسخه کامل با صفحه‌آرایی کتابی • ${toPersianNum(state.pages.length)} صفحه</p>
+            <button class="cover-cta" onclick="animateFlip('next')">باز کردن کتاب ←</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBackCoverHTML() {
+      return `
+        <div class="cover-page back-cover">
+          <div class="cover-frame">
+            <div class="cover-ornament">❦</div>
+            <h2 class="cover-title" style="font-size:24px;">پایانِ روایت</h2>
+            <p class="cover-subtitle">تمام ${toPersianNum(state.pages.length)} صفحه کتاب به پایان رسید.</p>
+            <button class="cover-cta" onclick="goToPageNum(0)">بازگشت به جلد اول</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPageHTML(pageIdx) {
+      if (pageIdx === 0) return renderFrontCoverHTML();
+      if (pageIdx > state.pages.length) return renderBackCoverHTML();
+      const p = state.pages[pageIdx - 1];
+      return `
+        <div class="page-inner">
+          <div class="page-header">
+            <span>${p.chapterTitle}</span>
+            <span>دفترِ خاطرات و رؤیا</span>
+          </div>
+          <div class="page-body">${p.html}</div>
+          <div class="page-footer">${toPersianNum(p.pageNum)}</div>
+        </div>
+      `;
+    }
+
+    function getSpreadPages(spreadIdx) {
+      const backIdx = getBackCoverSpread();
+      if (spreadIdx <= 0) return { type: "front", right: 0, left: null };
+      if (spreadIdx >= backIdx) return { type: "back", right: null, left: state.pages.length + 1 };
+      if (state.singleMode) return { type: "single", right: spreadIdx, left: null };
+      const r = (spreadIdx - 1) * 2 + 1;
+      const l = r + 1 <= state.pages.length ? r + 1 : null;
+      return { type: "open", right: r, left: l };
+    }
+
+    function renderSpread() {
+      const spreadEl = document.getElementById("bookSpread");
+      const rightContent = document.getElementById("rightContent");
+      const leftContent = document.getElementById("leftContent");
+      const ribbonRight = document.getElementById("ribbonRight");
+      const ribbonLeft = document.getElementById("ribbonLeft");
+
+      const backIdx = getBackCoverSpread();
+      const info = getSpreadPages(state.currentSpread);
+
+      spreadEl.classList.remove("closed-front", "closed-back");
+
+      if (info.type === "front") {
+        spreadEl.classList.add("closed-front");
+        rightContent.innerHTML = renderFrontCoverHTML();
+        leftContent.innerHTML = "";
+        ribbonRight.style.display = "none";
+        ribbonLeft.style.display = "none";
+      } else if (info.type === "back") {
+        if (state.singleMode) {
+          rightContent.innerHTML = renderBackCoverHTML();
+          leftContent.innerHTML = "";
+        } else {
+          spreadEl.classList.add("closed-back");
+          rightContent.innerHTML = "";
+          leftContent.innerHTML = renderBackCoverHTML();
+        }
+        ribbonRight.style.display = "none";
+        ribbonLeft.style.display = "none";
+      } else if (info.type === "single") {
+        rightContent.innerHTML = renderPageHTML(info.right);
+        leftContent.innerHTML = "";
+        ribbonRight.style.display = "block";
+        ribbonRight.classList.toggle("saved", state.bookmarks.includes(info.right));
+        ribbonRight.dataset.page = info.right;
+        ribbonLeft.style.display = "none";
+      } else {
+        rightContent.innerHTML = renderPageHTML(info.right);
+        leftContent.innerHTML = info.left
+          ? renderPageHTML(info.left)
+          : `<div class="page-inner" style="justify-content:center;align-items:center;text-align:center;color:var(--paper-muted);font-size:13.5px;"><div>❦</div><div style="margin-top:8px;">صفحه پایانی • برای بستن کتاب ورق بزنید ←</div></div>`;
+
+        ribbonRight.style.display = "block";
+        ribbonRight.classList.toggle("saved", state.bookmarks.includes(info.right));
+        ribbonRight.dataset.page = info.right;
+
+        ribbonLeft.style.display = info.left ? "block" : "none";
+        ribbonLeft.classList.toggle("saved", state.bookmarks.includes(info.left));
+        ribbonLeft.dataset.page = info.left || "";
+      }
+
+      // Realistic Page Stack Thickness
+      const progress = backIdx > 0 ? state.currentSpread / backIdx : 0;
+      const rightThick = info.type === "front" ? 0 : Math.max(4, Math.round(4 + progress * 12));
+      const leftThick = (info.type === "back" || state.singleMode) ? 0 : Math.max(4, Math.round(16 - progress * 12));
+      document.getElementById("stackRight").style.width = rightThick + "px";
+      document.getElementById("stackLeft").style.width = leftThick + "px";
+
+      // Update Scrubber & Counter
+      const scrubber = document.getElementById("pageScrubber");
+      scrubber.max = backIdx;
+      scrubber.value = state.currentSpread;
+
+      const counter = document.getElementById("pageCounter");
+      if (info.type === "front") {
+        counter.textContent = `جلد رو (بسته)`;
+      } else if (info.type === "back") {
+        counter.textContent = `جلد پشت (بسته)`;
+      } else if (state.singleMode) {
+        counter.textContent = `صفحه ${toPersianNum(info.right)} از ${toPersianNum(state.pages.length)}`;
+      } else {
+        const lText = info.left ? `-${toPersianNum(info.left)}` : "";
+        counter.textContent = `صفحه ${toPersianNum(info.right)}${lText} از ${toPersianNum(state.pages.length)}`;
+      }
+
+      savePrefs();
+    }
+
+    // =========================================================================
+    // ULTRA-REALISTIC INTERACTIVE 3D PAGE-TURN & DRAG-TRACKING ENGINE
+    // =========================================================================
+    const flipState = {
+      active: false,
+      dir: "next",
+      progress: 0,
+      targetSpread: 0,
+      startSpread: 0
+    };
+
+    function canFlip(dir) {
+      const backIdx = getBackCoverSpread();
+      if (dir === "next") return state.currentSpread < backIdx;
+      return state.currentSpread > 0;
+    }
+
+    function prepareFlipLeaf(dir) {
+      const targetSpread = dir === "next" ? state.currentSpread + 1 : state.currentSpread - 1;
+      const curInfo = getSpreadPages(state.currentSpread);
+      const nextInfo = getSpreadPages(targetSpread);
+
+      flipState.active = true;
+      flipState.dir = dir;
+      flipState.progress = 0;
+      flipState.startSpread = state.currentSpread;
+      flipState.targetSpread = targetSpread;
+
+      const leaf = document.getElementById("flipLeaf");
+      const front = document.getElementById("flipFront");
+      const back = document.getElementById("flipBack");
+      const curvature = document.getElementById("flipCurvature");
+      const foldShadow = document.getElementById("flipFoldShadow");
+      const castShadow = document.getElementById("flipCastShadow");
+
+      leaf.className = `flip-leaf active dir-${dir}`;
+      curvature.style.background = dir === "next"
+        ? "linear-gradient(to left, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.24) 22%, rgba(0,0,0,0.06) 55%, transparent 100%)"
+        : "linear-gradient(to right, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.24) 22%, rgba(0,0,0,0.06) 55%, transparent 100%)";
+      foldShadow.style.background = dir === "next"
+        ? "linear-gradient(to left, rgba(0,0,0,0.42), transparent 58%)"
+        : "linear-gradient(to right, rgba(0,0,0,0.42), transparent 58%)";
+      castShadow.style.display = "block";
+      if (dir === "next") {
+        castShadow.style.right = "0";
+        castShadow.style.left = "auto";
+        castShadow.style.background = "linear-gradient(to left, rgba(0,0,0,0.36), transparent 70%)";
+      } else {
+        castShadow.style.left = "0";
+        castShadow.style.right = "auto";
+        castShadow.style.background = "linear-gradient(to right, rgba(0,0,0,0.36), transparent 70%)";
+      }
+
+      if (state.singleMode || curInfo.type === "front" || nextInfo.type === "front" || curInfo.type === "back" || nextInfo.type === "back") {
+        // Closed <-> Open or Single-page flip
+        if (dir === "next") {
+          front.innerHTML = curInfo.type === "front"
+            ? renderFrontCoverHTML()
+            : (curInfo.left ? renderPageHTML(curInfo.left) : renderPageHTML(curInfo.right));
+          back.innerHTML = nextInfo.type === "back"
+            ? renderBackCoverHTML()
+            : renderPageHTML(nextInfo.right);
+        } else {
+          front.innerHTML = curInfo.type === "back"
+            ? renderBackCoverHTML()
+            : renderPageHTML(curInfo.right);
+          back.innerHTML = nextInfo.type === "front"
+            ? renderFrontCoverHTML()
+            : (nextInfo.left ? renderPageHTML(nextInfo.left) : renderPageHTML(nextInfo.right));
+        }
+      } else {
+        // Standard 2-page open spread flip
+        if (dir === "next") {
+          front.innerHTML = curInfo.left ? renderPageHTML(curInfo.left) : document.getElementById("leftContent").innerHTML;
+          back.innerHTML = renderPageHTML(nextInfo.right);
+          document.getElementById("leftContent").innerHTML = nextInfo.left
+            ? renderPageHTML(nextInfo.left)
+            : `<div class="page-inner" style="justify-content:center;align-items:center;text-align:center;color:var(--paper-muted);font-size:13.5px;"><div>❦</div><div style="margin-top:8px;">صفحه پایانی • برای بستن کتاب ورق بزنید ←</div></div>`;
+        } else {
+          front.innerHTML = renderPageHTML(curInfo.right);
+          back.innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : renderPageHTML(nextInfo.right);
+          document.getElementById("rightContent").innerHTML = renderPageHTML(nextInfo.right);
+        }
+      }
+    }
+
+    function renderFlipAtProgress(dir, p) {
+      flipState.progress = Math.max(0, Math.min(1, p));
+      const leaf = document.getElementById("flipLeaf");
+      const curvature = document.getElementById("flipCurvature");
+      const foldShadow = document.getElementById("flipFoldShadow");
+      const castShadow = document.getElementById("flipCastShadow");
+
+      const mid = Math.sin(flipState.progress * Math.PI);
+      const liftZ = mid * 24;
+
+      let deg;
+      if (state.singleMode || flipState.startSpread === 0 || flipState.targetSpread === 0 || flipState.startSpread === getBackCoverSpread() || flipState.targetSpread === getBackCoverSpread()) {
+        deg = dir === "next" ? flipState.progress * 145 : -flipState.progress * 145;
+        leaf.style.opacity = String(1 - Math.max(0, (flipState.progress - 0.72) / 0.28) * 0.85);
+      } else {
+        deg = dir === "next" ? flipState.progress * 180 : -flipState.progress * 180;
+        leaf.style.opacity = "1";
+      }
+
+      leaf.style.transform = `translateZ(${liftZ.toFixed(1)}px) rotateY(${deg.toFixed(2)}deg)`;
+
+      curvature.style.opacity = (mid * 0.55).toFixed(2);
+      foldShadow.style.opacity = (mid * 0.5).toFixed(2);
+      castShadow.style.opacity = (mid * 0.42).toFixed(2);
+    }
+
+    function finishFlipAnimation(completeTurn) {
+      if (!flipState.active) return;
+      state.isFlipping = true;
+      const startP = flipState.progress;
+      const endP = completeTurn ? 1 : 0;
+      const dir = flipState.dir;
+      const duration = Math.max(120, Math.round(Math.abs(endP - startP) * 260));
+      const t0 = performance.now();
+
+      if (completeTurn) playFlipSound();
+
+      function step(now) {
+        const raw = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - raw, 3);
+        const p = startP + (endP - startP) * ease;
+        renderFlipAtProgress(dir, p);
+
+        if (raw < 1) {
+          requestAnimationFrame(step);
+        } else {
+          const leaf = document.getElementById("flipLeaf");
+          leaf.className = "flip-leaf";
+          leaf.style.transform = "";
+          leaf.style.opacity = "1";
+          document.getElementById("flipCastShadow").style.display = "none";
+
+          if (completeTurn) {
+            state.currentSpread = flipState.targetSpread;
+          }
+          flipState.active = false;
+          state.isFlipping = false;
+          renderSpread();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function animateFlip(dir) {
+      if (state.isFlipping || flipState.active || !canFlip(dir)) return;
+      prepareFlipLeaf(dir);
+      renderFlipAtProgress(dir, 0);
+      finishFlipAnimation(true);
+    }
+
+    function goToPageNum(pageNum) {
+      const backIdx = getBackCoverSpread();
+      if (pageNum <= 0) {
+        state.currentSpread = 0;
+      } else if (pageNum > state.pages.length) {
+        state.currentSpread = backIdx;
+      } else if (state.singleMode) {
+        state.currentSpread = Math.min(pageNum, state.pages.length);
+      } else {
+        state.currentSpread = Math.min(Math.ceil(pageNum / 2), backIdx - 1);
+      }
+      renderSpread();
+    }
+
+    // Zoom & Pan
+    function applyZoomTransform() {
+      const vp = document.getElementById("zoomViewport");
+      vp.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+      document.getElementById("zoomBadge").textContent = toPersianNum(Math.round(state.zoom * 100)) + "٪";
+    }
+
+    function setZoom(newZoom) {
+      state.zoom = Math.max(1, Math.min(2.6, Number(newZoom.toFixed(2))));
+      if (state.zoom === 1) {
+        state.panX = 0;
+        state.panY = 0;
+      }
+      applyZoomTransform();
+    }
+
+    // Continuous Pointer Drag-to-Flip + Pan-when-Zoomed
+    const stage = document.getElementById("stageWrapper");
+    let pointerTrack = null;
+    let pinchStartDist = null;
+    let pinchStartZoom = 1;
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".bookmark-ribbon") || e.target.closest("button") || state.isFlipping) return;
+      pointerTrack = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastTime: performance.now(),
+        vx: 0,
+        panX: state.panX,
+        panY: state.panY,
+        mode: state.zoom > 1.02 ? "pan" : "pending"
+      };
+      if (pointerTrack.mode === "pan") {
+        document.getElementById("zoomViewport").classList.add("is-panning");
+      }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!pointerTrack || e.pointerId !== pointerTrack.id) return;
+      const dx = e.clientX - pointerTrack.startX;
+      const dy = e.clientY - pointerTrack.startY;
+      const now = performance.now();
+      const dt = Math.max(1, now - pointerTrack.lastTime);
+      pointerTrack.vx = (e.clientX - pointerTrack.lastX) / dt;
+      pointerTrack.lastX = e.clientX;
+      pointerTrack.lastTime = now;
+
+      if (pointerTrack.mode === "pan") {
+        state.panX = pointerTrack.panX + dx;
+        state.panY = pointerTrack.panY + dy;
+        applyZoomTransform();
+        return;
+      }
+
+      if (pointerTrack.mode === "pending" && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        const dir = dx > 0 ? "next" : "prev";
+        if (canFlip(dir)) {
+          pointerTrack.mode = "flip";
+          prepareFlipLeaf(dir);
+        } else {
+          pointerTrack.mode = "cancel";
+        }
+      }
+
+      if (pointerTrack.mode === "flip") {
+        const dir = flipState.dir;
+        const directionalDx = dir === "next" ? dx : -dx;
+        const p = Math.max(0, Math.min(1, directionalDx / (state.pageW * 1.1)));
+        renderFlipAtProgress(dir, p);
+      }
+    });
+
+    window.addEventListener("pointerup", (e) => {
+      if (!pointerTrack || e.pointerId !== pointerTrack.id) return;
+      document.getElementById("zoomViewport").classList.remove("is-panning");
+
+      if (pointerTrack.mode === "flip" && flipState.active) {
+        const p = flipState.progress;
+        const dir = flipState.dir;
+        const directionalVx = dir === "next" ? pointerTrack.vx : -pointerTrack.vx;
+        const shouldComplete = p >= 0.35 || (p >= 0.1 && directionalVx > 0.35);
+        finishFlipAnimation(shouldComplete);
+      }
+      pointerTrack = null;
+    });
+
+    window.addEventListener("pointercancel", () => {
+      if (flipState.active) finishFlipAnimation(false);
+      pointerTrack = null;
+    });
+
+    // Pinch-to-Zoom
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        if (flipState.active) finishFlipAnimation(false);
+        pointerTrack = null;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchStartDist = Math.hypot(dx, dy);
+        pinchStartZoom = state.zoom;
+      }
+    }, { passive: true });
+
+    stage.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && pinchStartDist) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        setZoom(pinchStartZoom * (Math.hypot(dx, dy) / pinchStartDist));
+      }
+    }, { passive: true });
+
+    stage.addEventListener("touchend", () => { pinchStartDist = null; });
+
+    // Double-click quick zoom
+    stage.addEventListener("dblclick", (e) => {
+      if (e.target.closest(".turn-zone") || e.target.closest(".bookmark-ribbon") || e.target.closest("button")) return;
+      setZoom(state.zoom > 1.05 ? 1 : 1.65);
+    });
+
+    stage.addEventListener("wheel", (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        setZoom(state.zoom + (e.deltaY < 0 ? 0.15 : -0.15));
+      }
+    }, { passive: false });
+
+    // Turn zone clicks
+    document.getElementById("zoneNext").addEventListener("click", () => animateFlip("next"));
+    document.getElementById("zonePrev").addEventListener("click", () => animateFlip("prev"));
+    document.getElementById("btnNextPage").addEventListener("click", () => animateFlip("next"));
+    document.getElementById("btnPrevPage").addEventListener("click", () => animateFlip("prev"));
+
+    // Keyboard Shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if (e.key === "ArrowLeft" || e.key === " ") {
+        e.preventDefault();
+        animateFlip("next");
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        animateFlip("prev");
+      } else if (e.key === "+" || e.key === "=") {
+        setZoom(state.zoom + 0.2);
+      } else if (e.key === "-") {
+        setZoom(state.zoom - 0.2);
+      } else if (e.key === "0") {
+        setZoom(1);
+      } else if (e.key.toLowerCase() === "h") {
+        setUiHidden(!state.uiHidden);
+      } else if (e.key.toLowerCase() === "f") {
+        toggleFullscreen();
+      }
+    });
+
+    // Bookmarking
+    function toggleBookmark(pageNum) {
+      if (!pageNum || pageNum <= 0) return;
+      const idx = state.bookmarks.indexOf(pageNum);
+      if (idx === -1) {
+        state.bookmarks.push(pageNum);
+        state.bookmarks.sort((a, b) => a - b);
+        showToast(`صفحه ${toPersianNum(pageNum)} نشانک‌گذاری شد`);
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast(`نشانک صفحه ${toPersianNum(pageNum)} حذف شد`);
+      }
+      renderSpread();
+    }
+
+    document.getElementById("ribbonRight").addEventListener("click", (e) => toggleBookmark(Number(e.currentTarget.dataset.page)));
+    document.getElementById("ribbonLeft").addEventListener("click", (e) => toggleBookmark(Number(e.currentTarget.dataset.page)));
+
+    // Scrubber & Controls
+    document.getElementById("pageScrubber").addEventListener("input", (e) => {
+      state.currentSpread = Number(e.target.value);
+      renderSpread();
+    });
+
+    document.getElementById("btnZoomIn").addEventListener("click", () => setZoom(state.zoom + 0.2));
+    document.getElementById("btnZoomOut").addEventListener("click", () => setZoom(state.zoom - 0.2));
+
+    document.getElementById("btnLayoutMode").addEventListener("click", () => {
+      state.userOverrodeMode = true;
+      state.singleMode = !state.singleMode;
+      computePageDimensions();
+      paginateBook();
+    });
+
+    document.getElementById("btnSound").addEventListener("click", (e) => {
+      state.soundEnabled = !state.soundEnabled;
+      e.currentTarget.classList.toggle("active", state.soundEnabled);
+      savePrefs();
+      showToast(state.soundEnabled ? "صدای ورق زدن فعال شد" : "صدای ورق زدن خاموش شد");
+    });
+
+    document.getElementById("btnHideBars").addEventListener("click", () => setUiHidden(true));
+    document.getElementById("btnShowBars").addEventListener("click", () => setUiHidden(false));
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().then(() => {
+          setUiHidden(true);
+        }).catch(() => {
+          setUiHidden(true);
+        });
+      } else {
+        document.exitFullscreen?.().then(() => {
+          setUiHidden(false);
+        }).catch(() => {
+          setUiHidden(false);
+        });
+      }
+    }
+
+    document.getElementById("btnFullscreen").addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && state.uiHidden) {
+        setUiHidden(false);
+      }
+    });
+
+    // Drawers
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const drawerTitle = document.getElementById("drawerTitle");
+    const drawerBody = document.getElementById("drawerBody");
+
+    function openDrawer(title, htmlBuilder) {
+      drawerTitle.textContent = title;
+      drawerBody.innerHTML = "";
+      htmlBuilder(drawerBody);
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    document.getElementById("btnToc").addEventListener("click", () => {
+      openDrawer("فهرست بخش‌ها", (body) => {
+        state.tocPages.forEach((item) => {
+          const el = document.createElement("div");
+          el.className = "toc-item";
+          el.innerHTML = `<span>${item.title}</span><span style="color:var(--accent-gold);font-size:12px;">صفحه ${toPersianNum(item.pageIndex)}</span>`;
+          el.addEventListener("click", () => {
+            goToPageNum(item.pageIndex);
+            closeDrawer();
+          });
+          body.appendChild(el);
+        });
+      });
+    });
+
+    document.getElementById("btnBookmarks").addEventListener("click", () => {
+      openDrawer("نشانک‌های من", (body) => {
+        if (state.bookmarks.length === 0) {
+          body.innerHTML = `<p style="color:#9a8b78;font-size:13px;line-height:1.8;">هنوز صفحه‌ای نشانک‌گذاری نشده است. روی روبان بالای صفحه کلیک کنید تا نشانک ذخیره شود.</p>`;
+          return;
+        }
+        state.bookmarks.forEach((pNum) => {
+          const p = state.pages[pNum - 1];
+          const el = document.createElement("div");
+          el.className = "bookmark-item";
+          el.innerHTML = `<div><div style="font-weight:600;">صفحه ${toPersianNum(pNum)}</div><div style="font-size:11.5px;color:#a89984;">${p ? p.chapterTitle : ""}</div></div><button class="icon-btn" style="height:28px;min-width:28px;font-size:11px;">حذف</button>`;
+          el.querySelector("button").addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            toggleBookmark(pNum);
+            document.getElementById("btnBookmarks").click();
+          });
+          el.addEventListener("click", () => {
+            goToPageNum(pNum);
+            closeDrawer();
+          });
+          body.appendChild(el);
+        });
+      });
+    });
+
+    document.getElementById("btnSearch").addEventListener("click", () => {
+      openDrawer("جستجو در متن کتاب", (body) => {
+        const wrap = document.createElement("div");
+        wrap.className = "search-input-wrap";
+        wrap.innerHTML = `<input type="text" class="search-input" id="searchQueryInput" placeholder="کلمه یا عبارت را بنویسید..." />`;
+        body.appendChild(wrap);
+
+        const resultsDiv = document.createElement("div");
+        body.appendChild(resultsDiv);
+
+        const input = wrap.querySelector("input");
+        setTimeout(() => input.focus(), 100);
+
+        input.addEventListener("input", () => {
+          const q = input.value.trim();
+          resultsDiv.innerHTML = "";
+          if (q.length < 2) return;
+
+          const matches = [];
+          state.pages.forEach((p) => {
+            const plain = p.html.replace(/<[^>]+>/g, " ");
+            const idx = plain.indexOf(q);
+            if (idx !== -1) {
+              const start = Math.max(0, idx - 35);
+              const end = Math.min(plain.length, idx + q.length + 45);
+              let snippet = plain.slice(start, end).replaceAll(q, `<span class="search-highlight">${q}</span>`);
+              matches.push({ pageNum: p.pageNum, snippet });
+            }
+          });
+
+          if (matches.length === 0) {
+            resultsDiv.innerHTML = `<p style="color:#9a8b78;font-size:13px;">موردی یافت نشد.</p>`;
+            return;
+          }
+
+          matches.slice(0, 30).forEach((m) => {
+            const el = document.createElement("div");
+            el.className = "search-item";
+            el.style.flexDirection = "column";
+            el.style.alignItems = "stretch";
+            el.innerHTML = `<div style="color:var(--accent-gold);font-size:11.5px;">صفحه ${toPersianNum(m.pageNum)}</div><div style="font-size:12.5px;line-height:1.7;">...${m.snippet}...</div>`;
+            el.addEventListener("click", () => {
+              goToPageNum(m.pageNum);
+              closeDrawer();
+            });
+            resultsDiv.appendChild(el);
+          });
+        });
+      });
+    });
+
+    function applyTypographyCSS() {
+      document.body.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--book-font", state.font);
+      document.documentElement.style.setProperty("--book-font-size", state.fontSize + "px");
+      document.documentElement.style.setProperty("--book-line-height", state.lineHeight);
+      document.documentElement.style.setProperty("--book-align", state.align);
+    }
+
+    function renderTypographyDrawer() {
+      openDrawer("فونت، اندازه و ظاهر کتاب", (body) => {
+        // Master Reset All Button
+        const resetAllBtn = document.createElement("button");
+        resetAllBtn.className = "reset-all-btn";
+        resetAllBtn.textContent = "بازنشانی تمام تنظیمات به حالت پیش‌فرض";
+        resetAllBtn.addEventListener("click", () => {
+          state.theme = DEFAULTS.theme;
+          state.fontSize = getDefaultFontSize();
+          state.lineHeight = DEFAULTS.lineHeight;
+          state.align = DEFAULTS.align;
+          state.font = DEFAULTS.font;
+          applyTypographyCSS();
+          paginateBook();
+          showToast("تمام تنظیمات به پیش‌فرض بازگشت");
+          renderTypographyDrawer();
+        });
+        body.appendChild(resetAllBtn);
+
+        // 1. Theme Picker + Reset
+        const themeBlock = document.createElement("div");
+        themeBlock.className = "setting-block";
+        themeBlock.innerHTML = `
+          <div class="setting-label">
+            <span>تم صفحه و نور مطالعه</span>
+            <button class="reset-section-btn" id="rstTheme">بازنشانی</button>
+          </div>
+          <div class="theme-grid"></div>
+        `;
+        themeBlock.querySelector("#rstTheme").addEventListener("click", () => {
+          state.theme = DEFAULTS.theme;
+          applyTypographyCSS();
+          savePrefs();
+          renderTypographyDrawer();
+        });
+        const tGrid = themeBlock.querySelector(".theme-grid");
+        THEMES.forEach((t) => {
+          const btn = document.createElement("button");
+          btn.className = "theme-chip" + (state.theme === t.id ? " active" : "");
+          btn.style.background = t.bg;
+          btn.style.color = t.fg;
+          btn.textContent = t.name;
+          btn.addEventListener("click", () => {
+            state.theme = t.id;
+            applyTypographyCSS();
+            savePrefs();
+            renderTypographyDrawer();
+          });
+          tGrid.appendChild(btn);
+        });
+        body.appendChild(themeBlock);
+
+        // 2. Font Size + Reset
+        const sizeBlock = document.createElement("div");
+        sizeBlock.className = "setting-block";
+        sizeBlock.innerHTML = `
+          <div class="setting-label">
+            <span>اندازه قلم (<span id="lblFontSize">${toPersianNum(state.fontSize)}px</span>)</span>
+            <button class="reset-section-btn" id="rstFontSize">بازنشانی</button>
+          </div>
+          <input type="range" min="12" max="26" step="1" value="${state.fontSize}" style="width:100%;accent-color:var(--accent-gold);" />
+        `;
+        sizeBlock.querySelector("#rstFontSize").addEventListener("click", () => {
+          state.fontSize = getDefaultFontSize();
+          applyTypographyCSS();
+          paginateBook();
+          renderTypographyDrawer();
+        });
+        sizeBlock.querySelector("input").addEventListener("input", (e) => {
+          state.fontSize = Number(e.target.value);
+          applyTypographyCSS();
+          sizeBlock.querySelector("#lblFontSize").textContent = toPersianNum(state.fontSize) + "px";
+          paginateBook();
+        });
+        body.appendChild(sizeBlock);
+
+        // 3. Line Height + Reset
+        const lhBlock = document.createElement("div");
+        lhBlock.className = "setting-block";
+        lhBlock.innerHTML = `
+          <div class="setting-label">
+            <span>فاصله بین خطوط (<span id="lblLH">${toPersianNum(state.lineHeight)}</span>)</span>
+            <button class="reset-section-btn" id="rstLH">بازنشانی</button>
+          </div>
+          <input type="range" min="1.5" max="2.4" step="0.05" value="${state.lineHeight}" style="width:100%;accent-color:var(--accent-gold);" />
+        `;
+        lhBlock.querySelector("#rstLH").addEventListener("click", () => {
+          state.lineHeight = DEFAULTS.lineHeight;
+          applyTypographyCSS();
+          paginateBook();
+          renderTypographyDrawer();
+        });
+        lhBlock.querySelector("input").addEventListener("input", (e) => {
+          state.lineHeight = Number(e.target.value);
+          applyTypographyCSS();
+          lhBlock.querySelector("#lblLH").textContent = toPersianNum(state.lineHeight);
+          paginateBook();
+        });
+        body.appendChild(lhBlock);
+
+        // 4. Alignment + Reset
+        const alignBlock = document.createElement("div");
+        alignBlock.className = "setting-block";
+        alignBlock.innerHTML = `
+          <div class="setting-label">
+            <span>چیدمان سطرها</span>
+            <button class="reset-section-btn" id="rstAlign">بازنشانی</button>
+          </div>
+          <div class="theme-grid">
+            <button class="theme-chip ${state.align === 'justify' ? 'active' : ''}" style="background:rgba(255,255,255,0.08);color:#f3eadb;">هم‌تراز کتابی</button>
+            <button class="theme-chip ${state.align === 'right' ? 'active' : ''}" style="background:rgba(255,255,255,0.08);color:#f3eadb;">راست‌چین آزاد</button>
+          </div>
+        `;
+        alignBlock.querySelector("#rstAlign").addEventListener("click", () => {
+          state.align = DEFAULTS.align;
+          applyTypographyCSS();
+          paginateBook();
+          renderTypographyDrawer();
+        });
+        const alignBtns = alignBlock.querySelectorAll(".theme-chip");
+        alignBtns[0].addEventListener("click", () => {
+          state.align = "justify";
+          applyTypographyCSS();
+          paginateBook();
+          renderTypographyDrawer();
+        });
+        alignBtns[1].addEventListener("click", () => {
+          state.align = "right";
+          applyTypographyCSS();
+          paginateBook();
+          renderTypographyDrawer();
+        });
+        body.appendChild(alignBlock);
+
+        // 5. Font Family + Reset
+        const fontBlock = document.createElement("div");
+        fontBlock.className = "setting-block";
+        fontBlock.style.borderBottom = "none";
+        fontBlock.innerHTML = `
+          <div class="setting-label">
+            <span>انتخاب فونت فارسی</span>
+            <button class="reset-section-btn" id="rstFont">بازنشانی</button>
+          </div>
+          <div class="font-grid"></div>
+        `;
+        fontBlock.querySelector("#rstFont").addEventListener("click", () => {
+          state.font = DEFAULTS.font;
+          applyTypographyCSS();
+          paginateBook();
+          renderTypographyDrawer();
+        });
+        const fGrid = fontBlock.querySelector(".font-grid");
+        FONTS.forEach((f) => {
+          const opt = document.createElement("div");
+          opt.className = "font-option" + (state.font === f.id ? " active" : "");
+          opt.innerHTML = `
+            <div>
+              <div style="font-family:${f.id};font-size:15px;font-weight:700;">${f.name}</div>
+              <div style="font-size:11px;color:#a89984;margin-top:2px;">${f.desc}</div>
+            </div>
+            <div style="font-family:${f.id};font-size:14px;color:var(--accent-gold);">نمونه متن</div>
+          `;
+          opt.addEventListener("click", () => {
+            state.font = f.id;
+            applyTypographyCSS();
+            paginateBook();
+            renderTypographyDrawer();
+          });
+          fGrid.appendChild(opt);
+        });
+        body.appendChild(fontBlock);
+      });
+    }
+
+    document.getElementById("btnTypography").addEventListener("click", renderTypographyDrawer);
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        computePageDimensions();
+        paginateBook();
+      }, 180);
+    });
+
+    function init() {
+      applyTypographyCSS();
+      document.getElementById("btnSound").classList.toggle("active", state.soundEnabled);
+      computePageDimensions();
+      paginateBook();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          paginateBook();
+        });
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
