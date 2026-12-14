@@ -1638,34 +1638,52 @@
         castShadow.style.background = "linear-gradient(to right, rgba(0,0,0,0.36), transparent 70%)";
       }
 
-      if (state.singleMode || curInfo.type === "front" || nextInfo.type === "front" || curInfo.type === "back" || nextInfo.type === "back") {
-        // Closed <-> Open or Single-page flip
+      const blankBack = `<div class="page-inner" style="background:var(--paper-bg-2);"></div>`;
+      const endPlaceholder = `<div class="page-inner" style="justify-content:center;align-items:center;text-align:center;color:var(--paper-muted);font-size:13.5px;"><div>❦</div><div style="margin-top:8px;">صفحه پایانی • برای بستن کتاب ورق بزنید ←</div></div>`;
+
+      if (state.singleMode) {
+        // Single-page mode: immediately load the actual target page underneath the lifting leaf
         if (dir === "next") {
-          front.innerHTML = curInfo.type === "front"
-            ? renderFrontCoverHTML()
-            : (curInfo.left ? renderPageHTML(curInfo.left) : renderPageHTML(curInfo.right));
-          back.innerHTML = nextInfo.type === "back"
-            ? renderBackCoverHTML()
-            : renderPageHTML(nextInfo.right);
+          front.innerHTML = curInfo.type === "front" ? renderFrontCoverHTML() : renderPageHTML(curInfo.right);
+          back.innerHTML = blankBack;
+          document.getElementById("rightContent").innerHTML = nextInfo.type === "back" ? renderBackCoverHTML() : renderPageHTML(nextInfo.right);
         } else {
-          front.innerHTML = curInfo.type === "back"
-            ? renderBackCoverHTML()
-            : renderPageHTML(curInfo.right);
-          back.innerHTML = nextInfo.type === "front"
-            ? renderFrontCoverHTML()
-            : (nextInfo.left ? renderPageHTML(nextInfo.left) : renderPageHTML(nextInfo.right));
+          front.innerHTML = curInfo.type === "back" ? renderBackCoverHTML() : renderPageHTML(curInfo.right);
+          back.innerHTML = blankBack;
+          document.getElementById("rightContent").innerHTML = nextInfo.type === "front" ? renderFrontCoverHTML() : renderPageHTML(nextInfo.right);
+        }
+      } else if (curInfo.type === "front" || nextInfo.type === "front" || curInfo.type === "back" || nextInfo.type === "back") {
+        // 2-page Closed <-> Open transitions: immediately reveal actual target page underneath
+        if (dir === "next") {
+          if (curInfo.type === "front") {
+            front.innerHTML = renderFrontCoverHTML();
+            back.innerHTML = blankBack;
+            document.getElementById("rightContent").innerHTML = renderPageHTML(nextInfo.right);
+          } else {
+            front.innerHTML = curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder;
+            back.innerHTML = renderBackCoverHTML();
+            document.getElementById("leftContent").innerHTML = renderBackCoverHTML();
+          }
+        } else {
+          if (curInfo.type === "back") {
+            front.innerHTML = renderBackCoverHTML();
+            back.innerHTML = blankBack;
+            document.getElementById("leftContent").innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder;
+          } else {
+            front.innerHTML = renderPageHTML(curInfo.right);
+            back.innerHTML = renderFrontCoverHTML();
+            document.getElementById("rightContent").innerHTML = renderFrontCoverHTML();
+          }
         }
       } else {
-        // Standard 2-page open spread flip
+        // Standard 2-page open spread flip: underlying slot immediately shows actual target page
         if (dir === "next") {
-          front.innerHTML = curInfo.left ? renderPageHTML(curInfo.left) : document.getElementById("leftContent").innerHTML;
+          front.innerHTML = curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder;
           back.innerHTML = renderPageHTML(nextInfo.right);
-          document.getElementById("leftContent").innerHTML = nextInfo.left
-            ? renderPageHTML(nextInfo.left)
-            : `<div class="page-inner" style="justify-content:center;align-items:center;text-align:center;color:var(--paper-muted);font-size:13.5px;"><div>❦</div><div style="margin-top:8px;">صفحه پایانی • برای بستن کتاب ورق بزنید ←</div></div>`;
+          document.getElementById("leftContent").innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder;
         } else {
           front.innerHTML = renderPageHTML(curInfo.right);
-          back.innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : renderPageHTML(nextInfo.right);
+          back.innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder;
           document.getElementById("rightContent").innerHTML = renderPageHTML(nextInfo.right);
         }
       }
