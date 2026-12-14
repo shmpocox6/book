@@ -1269,6 +1269,7 @@
       if (saved.theme) state.theme = saved.theme;
       if (typeof saved.soundEnabled === "boolean") state.soundEnabled = saved.soundEnabled;
       if (Array.isArray(saved.bookmarks)) state.bookmarks = saved.bookmarks;
+      if (typeof saved.lastWordOffset === "number") state.savedWordOffset = saved.lastWordOffset;
       if (typeof saved.lastPageNum === "number") state.savedPageNum = saved.lastPageNum;
       else if (typeof saved.lastSpread === "number") state.savedSpread = saved.lastSpread;
     } catch (e) {}
@@ -1284,7 +1285,8 @@
           soundEnabled: state.soundEnabled,
           bookmarks: state.bookmarks,
           lastSpread: state.currentSpread,
-          lastPageNum: getCurrentFirstPageNum()
+          lastPageNum: getCurrentFirstPageNum(),
+          lastWordOffset: getCurrentWordOffset()
         }));
       } catch (e) {}
     }
@@ -1338,14 +1340,14 @@
     }
 
     function setUiHidden(hidden) {
-      const keepPage = getCurrentFirstPageNum();
+      const anchorWord = getCurrentWordOffset();
       state.uiHidden = hidden;
       document.getElementById("topbar").classList.toggle("hidden-ui", hidden);
       document.getElementById("bottombar").classList.toggle("hidden-ui", hidden);
       document.getElementById("stageWrapper").classList.toggle("expanded", hidden);
       document.getElementById("btnShowBars").classList.toggle("visible", hidden);
       computePageDimensions();
-      paginateBook(keepPage);
+      paginateBook(anchorWord);
     }
 
     function computePageDimensions() {
@@ -1389,13 +1391,36 @@
       return state.singleMode ? state.currentSpread : (state.currentSpread - 1) * 2 + 1;
     }
 
+    function getCurrentWordOffset() {
+      const backIdx = getBackCoverSpread();
+      if (state.currentSpread === 0) return -1;
+      if (state.currentSpread >= backIdx) return Infinity;
+      const pNum = getCurrentFirstPageNum();
+      const p = state.pages[pNum - 1];
+      return p ? p.startWord : 0;
+    }
+
+    function goToWordOffset(offset) {
+      if (offset < 0) { goToPageNum(0); return; }
+      if (offset === Infinity) { goToPageNum(state.pages.length + 1); return; }
+      let targetPage = 1;
+      for (let i = 0; i < state.pages.length; i++) {
+        if (state.pages[i].startWord <= offset) {
+          targetPage = i + 1;
+        } else {
+          break;
+        }
+      }
+      goToPageNum(targetPage);
+    }
+
     function getBackCoverSpread() {
       if (state.singleMode) return state.pages.length + 1;
       return Math.ceil(state.pages.length / 2) + 1;
     }
 
-    function paginateBook(preservePageNum) {
-      const prevFirstPage = typeof preservePageNum === "number" ? preservePageNum : getCurrentFirstPageNum();
+    function paginateBook(anchorWordOverride) {
+      const anchorWord = typeof anchorWordOverride === "number" ? anchorWordOverride : getCurrentWordOffset();
       const padH = window.innerWidth < 600 ? 40 : 60;
       const padV = window.innerWidth < 600 ? 86 : 100;
       const innerW = state.pageW - padH;
@@ -1410,6 +1435,8 @@
 
       const pages = [];
       const tocPages = [];
+      let globalWord = 0;
+      let pageStartWord = 0;
 
       CHAPTERS.forEach((chap, cIdx) => {
         tocPages.push({ title: chap.title, pageIndex: pages.length + 1 });
@@ -1428,6 +1455,7 @@
 
             if (box.scrollHeight <= innerH) {
               currentHtml = testHtml;
+              globalWord += remaining.length;
               remaining = [];
             } else {
               let lo = 0, hi = remaining.length;
@@ -1443,13 +1471,16 @@
               }
 
               if (lo === 0) {
-                pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1 });
+                pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1, startWord: pageStartWord });
+                pageStartWord = globalWord;
                 currentHtml = "";
                 box.innerHTML = "";
               } else {
                 const fitted = remaining.slice(0, lo).join(" ");
                 currentHtml += `<p class="${pClass}">${fitted}</p>`;
-                pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1 });
+                globalWord += lo;
+                pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1, startWord: pageStartWord });
+                pageStartWord = globalWord;
                 currentHtml = "";
                 box.innerHTML = "";
                 remaining = remaining.slice(lo);
@@ -1460,7 +1491,8 @@
         });
 
         if (currentHtml.trim()) {
-          pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1 });
+          pages.push({ chapterTitle: chap.title, chapterIndex: cIdx, html: currentHtml, pageNum: pages.length + 1, startWord: pageStartWord });
+          pageStartWord = globalWord;
         }
       });
 
@@ -1469,6 +1501,10 @@
 
       if (!state._restoredInitial) {
         state._restoredInitial = true;
+        if (typeof state.savedWordOffset === "number") {
+          goToWordOffset(state.savedWordOffset);
+          return;
+        }
         if (typeof state.savedPageNum === "number") {
           goToPageNum(state.savedPageNum);
           return;
@@ -1479,7 +1515,7 @@
           return;
         }
       }
-      goToPageNum(prevFirstPage);
+      goToWordOffset(anchorWord);
     }
 
     function renderFrontCoverHTML() {
@@ -2091,7 +2127,7 @@
     document.getElementById("btnZoomOut").addEventListener("click", () => setZoom(state.zoom - 0.2));
 
     document.getElementById("btnLayoutMode").addEventListener("click", () => {
-      const keepPage = getCurrentFirstPageNum();
+      const anchorWord = getCurrentWordOffset();
       state.userOverrodeMode = true;
       state.singleMode = !state.singleMode;
       if (!state.singleMode && window.innerWidth < 860 && screen.orientation && screen.orientation.lock) {
@@ -2100,7 +2136,7 @@
         try { screen.orientation.unlock(); } catch (e) {}
       }
       computePageDimensions();
-      paginateBook(keepPage);
+      paginateBook(anchorWord);
     });
 
     document.getElementById("btnSound").addEventListener("click", (e) => {
@@ -2437,9 +2473,9 @@
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        const keepPage = getCurrentFirstPageNum();
+        const anchorWord = getCurrentWordOffset();
         computePageDimensions();
-        paginateBook(keepPage);
+        paginateBook(anchorWord);
       }, 180);
     });
 
