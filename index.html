@@ -304,7 +304,7 @@
       justify-content: center;
       perspective: 2600px;
       perspective-origin: 50% 50%;
-      transition: transform 0.3s ease;
+      will-change: transform;
     }
 
     .book-shell.mobile-landscape {
@@ -422,6 +422,10 @@
       box-shadow:
         inset -24px 0 32px -18px rgba(0,0,0,0.22),
         inset 2px 0 6px rgba(0,0,0,0.06);
+    }
+
+    .book-spread.single-mode {
+      overflow: hidden;
     }
 
     .book-spread.single-mode .page-slot.right-page {
@@ -1616,7 +1620,8 @@
       dir: "next",
       progress: 0,
       targetSpread: 0,
-      startSpread: 0
+      startSpread: 0,
+      coverMode: null // null | 'open-front' | 'close-front' | 'close-back' | 'open-back'
     };
 
     function canFlip(dir) {
@@ -1635,6 +1640,14 @@
       flipState.progress = 0;
       flipState.startSpread = state.currentSpread;
       flipState.targetSpread = targetSpread;
+      flipState.coverMode = null;
+
+      if (!state.singleMode) {
+        if (curInfo.type === "front" && dir === "next") flipState.coverMode = "open-front";
+        else if (nextInfo.type === "front" && dir === "prev") flipState.coverMode = "close-front";
+        else if (nextInfo.type === "back" && dir === "next") flipState.coverMode = "close-back";
+        else if (curInfo.type === "back" && dir === "prev") flipState.coverMode = "open-back";
+      }
 
       const leaf = document.getElementById("flipLeaf");
       const front = document.getElementById("flipFront");
@@ -1681,49 +1694,70 @@
         front.classList.add("single-page");
         back.classList.add("single-page");
         if (dir === "next") {
+          // Current page slides OUT to the right, revealing next page underneath
           front.innerHTML = ribbonTag(curInfo.right) + (curInfo.type === "front" ? renderFrontCoverHTML() : renderPageHTML(curInfo.right));
           back.innerHTML = blankBack;
           document.getElementById("rightContent").innerHTML = nextInfo.type === "back" ? renderBackCoverHTML() : renderPageHTML(nextInfo.right);
           syncSlotRibbon("ribbonRight", nextInfo.right);
         } else {
-          front.innerHTML = ribbonTag(curInfo.right) + (curInfo.type === "back" ? renderBackCoverHTML() : renderPageHTML(curInfo.right));
+          // Current page stays underneath; PREVIOUS page slides IN from outside on the right!
+          const prevTargetPage = nextInfo.type === "front" ? 0 : nextInfo.right;
+          front.innerHTML = ribbonTag(prevTargetPage) + (prevTargetPage === 0 ? renderFrontCoverHTML() : renderPageHTML(prevTargetPage));
           back.innerHTML = blankBack;
-          document.getElementById("rightContent").innerHTML = nextInfo.type === "front" ? renderFrontCoverHTML() : renderPageHTML(nextInfo.right);
-          syncSlotRibbon("ribbonRight", nextInfo.right);
+          document.getElementById("rightContent").innerHTML = curInfo.type === "back" ? renderBackCoverHTML() : renderPageHTML(curInfo.right);
+          syncSlotRibbon("ribbonRight", curInfo.type === "back" ? null : curInfo.right);
         }
-      } else if (curInfo.type === "front" || nextInfo.type === "front" || curInfo.type === "back" || nextInfo.type === "back") {
-        if (dir === "next") {
-          if (curInfo.type === "front") {
-            front.classList.add("single-page");
-            back.classList.add("right-page");
-            front.innerHTML = renderFrontCoverHTML();
-            back.innerHTML = blankBack;
-            document.getElementById("rightContent").innerHTML = renderPageHTML(nextInfo.right);
-            syncSlotRibbon("ribbonRight", nextInfo.right);
-          } else {
-            front.classList.add("left-page");
-            back.classList.add("single-page");
-            front.innerHTML = ribbonTag(curInfo.left) + (curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder);
-            back.innerHTML = renderBackCoverHTML();
-            document.getElementById("leftContent").innerHTML = renderBackCoverHTML();
-            syncSlotRibbon("ribbonLeft", null);
-          }
-        } else {
-          if (curInfo.type === "back") {
-            front.classList.add("single-page");
-            back.classList.add("left-page");
-            front.innerHTML = renderBackCoverHTML();
-            back.innerHTML = blankBack;
-            document.getElementById("leftContent").innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder;
-            syncSlotRibbon("ribbonLeft", nextInfo.left);
-          } else {
-            front.classList.add("right-page");
-            back.classList.add("single-page");
-            front.innerHTML = ribbonTag(curInfo.right) + renderPageHTML(curInfo.right);
-            back.innerHTML = renderFrontCoverHTML();
-            document.getElementById("rightContent").innerHTML = renderFrontCoverHTML();
-            syncSlotRibbon("ribbonRight", null);
-          }
+      } else if (flipState.coverMode) {
+        const spreadEl = document.getElementById("bookSpread");
+        const backingEl = document.getElementById("bookBacking");
+        const rightSlot = document.getElementById("rightSlot");
+        const leftSlot = document.getElementById("leftSlot");
+        spreadEl.classList.remove("closed-front", "closed-back");
+        spreadEl.style.background = "transparent";
+        spreadEl.style.boxShadow = "none";
+        backingEl.style.background = "transparent";
+        backingEl.style.boxShadow = "none";
+
+        if (flipState.coverMode === "open-front") {
+          rightSlot.style.visibility = "hidden";
+          leftSlot.style.visibility = "visible";
+          front.classList.add("single-page");
+          back.classList.add("right-page");
+          front.innerHTML = renderFrontCoverHTML();
+          back.innerHTML = ribbonTag(nextInfo.right) + renderPageHTML(nextInfo.right);
+          document.getElementById("leftContent").innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder;
+          syncSlotRibbon("ribbonRight", null);
+          syncSlotRibbon("ribbonLeft", nextInfo.left);
+        } else if (flipState.coverMode === "close-front") {
+          rightSlot.style.visibility = "hidden";
+          leftSlot.style.visibility = "visible";
+          front.classList.add("right-page");
+          back.classList.add("single-page");
+          front.innerHTML = ribbonTag(curInfo.right) + renderPageHTML(curInfo.right);
+          back.innerHTML = renderFrontCoverHTML();
+          document.getElementById("leftContent").innerHTML = curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder;
+          syncSlotRibbon("ribbonRight", null);
+          syncSlotRibbon("ribbonLeft", curInfo.left);
+        } else if (flipState.coverMode === "close-back") {
+          rightSlot.style.visibility = "visible";
+          leftSlot.style.visibility = "hidden";
+          front.classList.add("left-page");
+          back.classList.add("single-page");
+          front.innerHTML = ribbonTag(curInfo.left) + (curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder);
+          back.innerHTML = renderBackCoverHTML();
+          document.getElementById("rightContent").innerHTML = renderPageHTML(curInfo.right);
+          syncSlotRibbon("ribbonRight", curInfo.right);
+          syncSlotRibbon("ribbonLeft", null);
+        } else if (flipState.coverMode === "open-back") {
+          rightSlot.style.visibility = "visible";
+          leftSlot.style.visibility = "hidden";
+          front.classList.add("single-page");
+          back.classList.add("left-page");
+          front.innerHTML = renderBackCoverHTML();
+          back.innerHTML = ribbonTag(nextInfo.left) + (nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder);
+          document.getElementById("rightContent").innerHTML = renderPageHTML(nextInfo.right);
+          syncSlotRibbon("ribbonRight", nextInfo.right);
+          syncSlotRibbon("ribbonLeft", null);
         }
       } else {
         if (dir === "next") {
@@ -1755,9 +1789,33 @@
       const liftZ = mid * 24;
 
       let deg;
-      if (state.singleMode || flipState.startSpread === 0 || flipState.targetSpread === 0 || flipState.startSpread === getBackCoverSpread() || flipState.targetSpread === getBackCoverSpread()) {
-        deg = dir === "next" ? flipState.progress * 145 : -flipState.progress * 145;
-        leaf.style.opacity = String(1 - Math.max(0, (flipState.progress - 0.72) / 0.28) * 0.85);
+      const shell = document.getElementById("bookShell");
+      const rotBase = state.mobileLandscape ? "rotate(90deg) " : "";
+      const halfW = state.pageW / 2;
+
+      if (state.singleMode) {
+        // next: current page slides out right (0 -> +W); prev: previous page slides in from right (+W -> 0)
+        const slideX = dir === "next"
+          ? flipState.progress * (state.pageW + 16)
+          : (1 - flipState.progress) * (state.pageW + 16);
+        leaf.style.transform = `translate3d(${slideX.toFixed(1)}px, 0, 2px)`;
+        leaf.style.opacity = "1";
+        leaf.style.boxShadow = "-10px 0 24px rgba(0,0,0,0.28)";
+        curvature.style.opacity = "0";
+        foldShadow.style.opacity = "0";
+        castShadow.style.opacity = (dir === "next" ? (1 - flipState.progress) : flipState.progress) * 0.25;
+        return;
+      }
+
+      if (flipState.coverMode) {
+        deg = dir === "next" ? flipState.progress * 180 : -flipState.progress * 180;
+        leaf.style.opacity = "1";
+        let shiftX = 0;
+        if (flipState.coverMode === "open-front") shiftX = halfW * (1 - flipState.progress);
+        else if (flipState.coverMode === "close-front") shiftX = halfW * flipState.progress;
+        else if (flipState.coverMode === "close-back") shiftX = -halfW * flipState.progress;
+        else if (flipState.coverMode === "open-back") shiftX = -halfW * (1 - flipState.progress);
+        shell.style.transform = `${rotBase}translateX(${shiftX.toFixed(1)}px)`;
       } else {
         deg = dir === "next" ? flipState.progress * 180 : -flipState.progress * 180;
         leaf.style.opacity = "1";
@@ -1794,12 +1852,21 @@
           leaf.className = "flip-leaf";
           leaf.style.transform = "";
           leaf.style.opacity = "1";
+          leaf.style.boxShadow = "";
           document.getElementById("flipCastShadow").style.display = "none";
+          document.getElementById("bookShell").style.transform = "";
+          document.getElementById("rightSlot").style.visibility = "";
+          document.getElementById("leftSlot").style.visibility = "";
+          document.getElementById("bookSpread").style.background = "";
+          document.getElementById("bookSpread").style.boxShadow = "";
+          document.getElementById("bookBacking").style.background = "";
+          document.getElementById("bookBacking").style.boxShadow = "";
 
           if (completeTurn) {
             state.currentSpread = flipState.targetSpread;
           }
           flipState.active = false;
+          flipState.coverMode = null;
           state.isFlipping = false;
           renderSpread();
         }
