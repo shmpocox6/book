@@ -395,6 +395,7 @@
       overflow: hidden;
       flex-shrink: 0;
       contain: layout style paint;
+      transform: translateZ(0);
     }
 
     .page-slot::before {
@@ -659,6 +660,28 @@
       overflow: hidden;
       border-radius: 4px;
       contain: layout style paint;
+    }
+
+    .flip-face.right-page {
+      border-radius: 0 4px 4px 0;
+      box-shadow:
+        inset 24px 0 32px -18px rgba(0,0,0,0.22),
+        inset -2px 0 6px rgba(0,0,0,0.06);
+      border-left: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .flip-face.left-page {
+      border-radius: 4px 0 0 4px;
+      box-shadow:
+        inset -24px 0 32px -18px rgba(0,0,0,0.22),
+        inset 2px 0 6px rgba(0,0,0,0.06);
+    }
+
+    .flip-face.single-page {
+      border-radius: 4px;
+      box-shadow:
+        inset -16px 0 22px -14px rgba(0,0,0,0.18),
+        inset 8px 0 14px -10px rgba(0,0,0,0.1);
     }
 
     .flip-face.back {
@@ -1640,51 +1663,83 @@
 
       const blankBack = `<div class="page-inner" style="background:var(--paper-bg-2);"></div>`;
       const endPlaceholder = `<div class="page-inner" style="justify-content:center;align-items:center;text-align:center;color:var(--paper-muted);font-size:13.5px;"><div>❦</div><div style="margin-top:8px;">صفحه پایانی • برای بستن کتاب ورق بزنید ←</div></div>`;
+      const ribbonTag = (pNum) => (pNum && pNum > 0 && pNum <= state.pages.length)
+        ? `<div class="bookmark-ribbon ${state.bookmarks.includes(pNum) ? 'saved' : ''}" style="pointer-events:none;"></div>`
+        : "";
+      const syncSlotRibbon = (elId, pNum) => {
+        const el = document.getElementById(elId);
+        const show = !!(pNum && pNum > 0 && pNum <= state.pages.length);
+        el.style.display = show ? "block" : "none";
+        el.classList.toggle("saved", show && state.bookmarks.includes(pNum));
+        el.dataset.page = show ? pNum : "";
+      };
+
+      front.className = "flip-face front";
+      back.className = "flip-face back";
 
       if (state.singleMode) {
-        // Single-page mode: immediately load the actual target page underneath the lifting leaf
+        front.classList.add("single-page");
+        back.classList.add("single-page");
         if (dir === "next") {
-          front.innerHTML = curInfo.type === "front" ? renderFrontCoverHTML() : renderPageHTML(curInfo.right);
+          front.innerHTML = ribbonTag(curInfo.right) + (curInfo.type === "front" ? renderFrontCoverHTML() : renderPageHTML(curInfo.right));
           back.innerHTML = blankBack;
           document.getElementById("rightContent").innerHTML = nextInfo.type === "back" ? renderBackCoverHTML() : renderPageHTML(nextInfo.right);
+          syncSlotRibbon("ribbonRight", nextInfo.right);
         } else {
-          front.innerHTML = curInfo.type === "back" ? renderBackCoverHTML() : renderPageHTML(curInfo.right);
+          front.innerHTML = ribbonTag(curInfo.right) + (curInfo.type === "back" ? renderBackCoverHTML() : renderPageHTML(curInfo.right));
           back.innerHTML = blankBack;
           document.getElementById("rightContent").innerHTML = nextInfo.type === "front" ? renderFrontCoverHTML() : renderPageHTML(nextInfo.right);
+          syncSlotRibbon("ribbonRight", nextInfo.right);
         }
       } else if (curInfo.type === "front" || nextInfo.type === "front" || curInfo.type === "back" || nextInfo.type === "back") {
-        // 2-page Closed <-> Open transitions: immediately reveal actual target page underneath
         if (dir === "next") {
           if (curInfo.type === "front") {
+            front.classList.add("single-page");
+            back.classList.add("right-page");
             front.innerHTML = renderFrontCoverHTML();
             back.innerHTML = blankBack;
             document.getElementById("rightContent").innerHTML = renderPageHTML(nextInfo.right);
+            syncSlotRibbon("ribbonRight", nextInfo.right);
           } else {
-            front.innerHTML = curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder;
+            front.classList.add("left-page");
+            back.classList.add("single-page");
+            front.innerHTML = ribbonTag(curInfo.left) + (curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder);
             back.innerHTML = renderBackCoverHTML();
             document.getElementById("leftContent").innerHTML = renderBackCoverHTML();
+            syncSlotRibbon("ribbonLeft", null);
           }
         } else {
           if (curInfo.type === "back") {
+            front.classList.add("single-page");
+            back.classList.add("left-page");
             front.innerHTML = renderBackCoverHTML();
             back.innerHTML = blankBack;
             document.getElementById("leftContent").innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder;
+            syncSlotRibbon("ribbonLeft", nextInfo.left);
           } else {
-            front.innerHTML = renderPageHTML(curInfo.right);
+            front.classList.add("right-page");
+            back.classList.add("single-page");
+            front.innerHTML = ribbonTag(curInfo.right) + renderPageHTML(curInfo.right);
             back.innerHTML = renderFrontCoverHTML();
             document.getElementById("rightContent").innerHTML = renderFrontCoverHTML();
+            syncSlotRibbon("ribbonRight", null);
           }
         }
       } else {
-        // Standard 2-page open spread flip: underlying slot immediately shows actual target page
         if (dir === "next") {
-          front.innerHTML = curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder;
-          back.innerHTML = renderPageHTML(nextInfo.right);
+          front.classList.add("left-page");
+          back.classList.add("right-page");
+          front.innerHTML = ribbonTag(curInfo.left) + (curInfo.left ? renderPageHTML(curInfo.left) : endPlaceholder);
+          back.innerHTML = ribbonTag(nextInfo.right) + renderPageHTML(nextInfo.right);
           document.getElementById("leftContent").innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder;
+          syncSlotRibbon("ribbonLeft", nextInfo.left);
         } else {
-          front.innerHTML = renderPageHTML(curInfo.right);
-          back.innerHTML = nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder;
+          front.classList.add("right-page");
+          back.classList.add("left-page");
+          front.innerHTML = ribbonTag(curInfo.right) + renderPageHTML(curInfo.right);
+          back.innerHTML = ribbonTag(nextInfo.left) + (nextInfo.left ? renderPageHTML(nextInfo.left) : endPlaceholder);
           document.getElementById("rightContent").innerHTML = renderPageHTML(nextInfo.right);
+          syncSlotRibbon("ribbonRight", nextInfo.right);
         }
       }
     }
