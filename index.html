@@ -304,6 +304,11 @@
       justify-content: center;
       perspective: 2600px;
       perspective-origin: 50% 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .book-shell.mobile-landscape {
+      transform: rotate(90deg);
     }
 
     /* Leather Hardcover backing */
@@ -513,13 +518,13 @@
       position: absolute;
       top: 0;
       left: 22px;
-      width: 20px;
-      height: 30px;
+      width: 24px;
+      height: 34px;
       background: var(--accent);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
       cursor: pointer;
-      z-index: 6;
-      opacity: 0.22;
+      z-index: 28;
+      opacity: 0.28;
       transition: opacity 0.2s, height 0.2s, background 0.2s;
     }
 
@@ -1237,26 +1242,24 @@
       if (saved.theme) state.theme = saved.theme;
       if (typeof saved.soundEnabled === "boolean") state.soundEnabled = saved.soundEnabled;
       if (Array.isArray(saved.bookmarks)) state.bookmarks = saved.bookmarks;
-      if (typeof saved.lastSpread === "number") state.savedSpread = saved.lastSpread;
+      if (typeof saved.lastPageNum === "number") state.savedPageNum = saved.lastPageNum;
+      else if (typeof saved.lastSpread === "number") state.savedSpread = saved.lastSpread;
     } catch (e) {}
 
-    let _saveTimer = null;
     function savePrefs() {
-      clearTimeout(_saveTimer);
-      _saveTimer = setTimeout(() => {
-        try {
-          localStorage.setItem("persian_book_prefs_v2", JSON.stringify({
-            font: state.font,
-            fontSize: state.fontSize,
-            lineHeight: state.lineHeight,
-            align: state.align,
-            theme: state.theme,
-            soundEnabled: state.soundEnabled,
-            bookmarks: state.bookmarks,
-            lastSpread: state.currentSpread
-          }));
-        } catch (e) {}
-      }, 350);
+      try {
+        localStorage.setItem("persian_book_prefs_v2", JSON.stringify({
+          font: state.font,
+          fontSize: state.fontSize,
+          lineHeight: state.lineHeight,
+          align: state.align,
+          theme: state.theme,
+          soundEnabled: state.soundEnabled,
+          bookmarks: state.bookmarks,
+          lastSpread: state.currentSpread,
+          lastPageNum: getCurrentFirstPageNum()
+        }));
+      } catch (e) {}
     }
 
     function toPersianNum(n) {
@@ -1308,13 +1311,14 @@
     }
 
     function setUiHidden(hidden) {
+      const keepPage = getCurrentFirstPageNum();
       state.uiHidden = hidden;
       document.getElementById("topbar").classList.toggle("hidden-ui", hidden);
       document.getElementById("bottombar").classList.toggle("hidden-ui", hidden);
       document.getElementById("stageWrapper").classList.toggle("expanded", hidden);
       document.getElementById("btnShowBars").classList.toggle("visible", hidden);
       computePageDimensions();
-      paginateBook();
+      paginateBook(keepPage);
     }
 
     function computePageDimensions() {
@@ -1324,15 +1328,20 @@
         state.singleMode = sw < 860;
       }
 
-      const availH = sh - (state.uiHidden ? 32 : 146);
-      const availW = sw - (state.singleMode ? 48 : 80);
+      // If on portrait mobile and user chose 2-page mode, rotate book horizontally to use full screen height as width
+      const isPortraitMobile = sw < 860 && sh > sw;
+      state.mobileLandscape = !state.singleMode && isPortraitMobile;
+      document.getElementById("bookShell").classList.toggle("mobile-landscape", state.mobileLandscape);
 
-      let pageH = Math.max(360, Math.min(availH, 760));
+      const effW = state.mobileLandscape ? (sh - (state.uiHidden ? 24 : 136)) : (sw - (state.singleMode ? 48 : 80));
+      const effH = state.mobileLandscape ? (sw - 40) : (sh - (state.uiHidden ? 32 : 146));
+
+      let pageH = Math.max(260, Math.min(effH, 760));
       let pageW;
       if (state.singleMode) {
-        pageW = Math.max(270, Math.min(availW, Math.round(pageH * 0.72), 540));
+        pageW = Math.max(260, Math.min(effW, Math.round(pageH * 0.72), 540));
       } else {
-        pageW = Math.max(310, Math.min(Math.floor(availW / 2), Math.round(pageH * 0.72), 490));
+        pageW = Math.max(210, Math.min(Math.floor(effW / 2), Math.round(pageH * 0.72), 490));
       }
 
       state.pageW = pageW;
@@ -1358,8 +1367,8 @@
       return Math.ceil(state.pages.length / 2) + 1;
     }
 
-    function paginateBook() {
-      const prevFirstPage = getCurrentFirstPageNum();
+    function paginateBook(preservePageNum) {
+      const prevFirstPage = typeof preservePageNum === "number" ? preservePageNum : getCurrentFirstPageNum();
       const padH = window.innerWidth < 600 ? 40 : 60;
       const padV = window.innerWidth < 600 ? 86 : 100;
       const innerW = state.pageW - padH;
@@ -1431,13 +1440,19 @@
       state.pages = pages;
       state.tocPages = tocPages;
 
-      if (typeof state.savedSpread === "number" && !state._restoredInitial) {
+      if (!state._restoredInitial) {
         state._restoredInitial = true;
-        state.currentSpread = Math.max(0, Math.min(state.savedSpread, getBackCoverSpread()));
-        renderSpread();
-      } else {
-        goToPageNum(prevFirstPage);
+        if (typeof state.savedPageNum === "number") {
+          goToPageNum(state.savedPageNum);
+          return;
+        }
+        if (typeof state.savedSpread === "number") {
+          state.currentSpread = Math.max(0, Math.min(state.savedSpread, getBackCoverSpread()));
+          renderSpread();
+          return;
+        }
       }
+      goToPageNum(prevFirstPage);
     }
 
     function renderFrontCoverHTML() {
@@ -1769,6 +1784,7 @@
         startX: e.clientX,
         startY: e.clientY,
         lastX: e.clientX,
+        lastY: e.clientY,
         lastTime: performance.now(),
         vx: 0,
         panX: state.panX,
@@ -1782,17 +1798,21 @@
 
     window.addEventListener("pointermove", (e) => {
       if (!pointerTrack || e.pointerId !== pointerTrack.id) return;
-      const dx = e.clientX - pointerTrack.startX;
-      const dy = e.clientY - pointerTrack.startY;
+      const rawDx = e.clientX - pointerTrack.startX;
+      const rawDy = e.clientY - pointerTrack.startY;
+      const dx = state.mobileLandscape ? rawDy : rawDx;
+      const dy = state.mobileLandscape ? -rawDx : rawDy;
       const now = performance.now();
       const dt = Math.max(1, now - pointerTrack.lastTime);
-      pointerTrack.vx = (e.clientX - pointerTrack.lastX) / dt;
+      const stepDelta = state.mobileLandscape ? (e.clientY - pointerTrack.lastY) : (e.clientX - pointerTrack.lastX);
+      pointerTrack.vx = stepDelta / dt;
       pointerTrack.lastX = e.clientX;
+      pointerTrack.lastY = e.clientY;
       pointerTrack.lastTime = now;
 
       if (pointerTrack.mode === "pan") {
-        state.panX = pointerTrack.panX + dx;
-        state.panY = pointerTrack.panY + dy;
+        state.panX = pointerTrack.panX + rawDx;
+        state.panY = pointerTrack.panY + rawDy;
         applyZoomTransform();
         return;
       }
@@ -1912,8 +1932,14 @@
       renderSpread();
     }
 
-    document.getElementById("ribbonRight").addEventListener("click", (e) => toggleBookmark(Number(e.currentTarget.dataset.page)));
-    document.getElementById("ribbonLeft").addEventListener("click", (e) => toggleBookmark(Number(e.currentTarget.dataset.page)));
+    document.getElementById("ribbonRight").addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleBookmark(Number(e.currentTarget.dataset.page));
+    });
+    document.getElementById("ribbonLeft").addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleBookmark(Number(e.currentTarget.dataset.page));
+    });
 
     // Scrubber & Controls
     document.getElementById("pageScrubber").addEventListener("input", (e) => {
@@ -1925,10 +1951,16 @@
     document.getElementById("btnZoomOut").addEventListener("click", () => setZoom(state.zoom - 0.2));
 
     document.getElementById("btnLayoutMode").addEventListener("click", () => {
+      const keepPage = getCurrentFirstPageNum();
       state.userOverrodeMode = true;
       state.singleMode = !state.singleMode;
+      if (!state.singleMode && window.innerWidth < 860 && screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock("landscape").catch(() => {});
+      } else if (state.singleMode && screen.orientation && screen.orientation.unlock) {
+        try { screen.orientation.unlock(); } catch (e) {}
+      }
       computePageDimensions();
-      paginateBook();
+      paginateBook(keepPage);
     });
 
     document.getElementById("btnSound").addEventListener("click", (e) => {
@@ -2265,8 +2297,9 @@
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
+        const keepPage = getCurrentFirstPageNum();
         computePageDimensions();
-        paginateBook();
+        paginateBook(keepPage);
       }, 180);
     });
 
